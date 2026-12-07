@@ -13,7 +13,7 @@
    COLOUR neutral greys shared with the landing page, white canvas, near-black primary buttons, tile-orange #e0552f as accent, green for scores, blue tokens for rule values
    TYPE Geist throughout (matches landing), Geist Mono for times and counts, 13.5px UI, 20px titles
    LAYOUT laptop: 232px rail | inset canvas; under 900px rail becomes a scrolling top bar */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --rail:light-dark(#efefed,#121211);--canvas:light-dark(#ffffff,#1b1b1a);--sunk:light-dark(#f6f6f4,#222221);--hover:light-dark(#f2f2f0,#2a2a28);
 --ink:light-dark(#171717,#f2f2f0);--ink2:light-dark(#404040,#d4d4d2);--mute:light-dark(#6b6b68,#a3a3a0);--faint:light-dark(#a3a3a0,#6b6b68);
 --line:light-dark(#e2e2df,#323230);--line2:light-dark(#ececea,#2a2a28);--amber:light-dark(#f4a261,#f4a261);
@@ -24,7 +24,7 @@
 --sh:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
 .mono,.r,.stop .tm,.player small,.nb .c,.tab .n{font-family:"Geist Mono",ui-monospace,monospace}
 th.r{font-family:inherit}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the product always shows in its light theme; dark values above are kept for a future theme switch */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--rail);color:var(--ink);font:13.5px/1.5 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -264,6 +264,42 @@ tbody tr.on{background:color-mix(in srgb,var(--acc-soft) 60%,transparent)}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.rail{flex-direction:row;align-items:center;height:auto;padding:8px 10px;z-index:3;overflow-x:auto;background:var(--rail)}.qa,.grp,.rail .foot,.ws .chev{display:none}.ws{flex:none}.rail nav{flex-direction:row;flex:none}.nb{white-space:nowrap;flex:none;width:auto}.canvas{margin:0 6px 6px}.work,.duo{grid-template-columns:1fr}.list{max-height:330px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line2)}}
 @media(max-width:600px){.view{padding:16px 14px 28px}.grid2{grid-template-columns:1fr}.hide-s{display:none}.rule,.qs li{grid-template-columns:40px minmax(0,1fr)}.qs li .btns{grid-column:2}.bar .crumb2{display:none}}
 @media(prefers-reduced-motion:reduce){.sw,.sw::after,.toast{transition:none}}
+
+/* MODERN PASS: flatter shell, separated KPI cards, painted Google Flow scenes with frosted UI (matches landing) */
+:root{--rail:#f3f2ef;--sunk:#f7f6f3;--sh:0 0 0 1px rgba(20,19,15,.07),0 1px 2px rgba(20,19,15,.04);--frost:0 0 0 6px rgba(255,255,255,.4),0 20px 44px -18px rgba(10,14,22,.45)}
+.canvas{border-radius:16px;margin:10px 10px 10px 0;box-shadow:0 0 0 1px rgba(20,19,15,.06),0 12px 32px -16px rgba(20,19,15,.14)}
+.ws .mark{background:var(--ink);box-shadow:none}
+.nb{border-radius:8px}
+.view{gap:20px;padding:24px 28px 36px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.035em}
+.box{border-radius:14px}
+.btn{border-radius:9px}
+.tile{background:var(--tok-soft);color:var(--tok);border-radius:9px}
+.tile.o{background:var(--acc-soft);color:var(--acc-ink)}
+.stats{background:none;box-shadow:none;gap:12px}
+.stat{border:0!important;background:var(--canvas);box-shadow:var(--sh);border-radius:14px;padding:14px 16px 12px;transition:translate .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.stat:hover{translate:0 -2px;box-shadow:var(--sh),0 10px 24px -14px rgba(20,19,15,.25)}
+.col{border-radius:14px}
+.jc{border-radius:10px}
+/* painted scenes */
+.scene{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#dfe2e6 var(--scene) center/cover no-repeat}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(10,14,22,.18))}
+.s-storm{--scene:url(../img/storm-day.webp)}.s-dawn{--scene:url(../img/dawn-day.webp)}.s-dusk{--scene:url(../img/dusk-day.webp)}
+.hero{min-height:220px;padding:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero .head{background:var(--canvas);border-radius:14px;padding:16px 18px;box-shadow:var(--frost);flex:0 1 auto;gap:20px 28px}
+.hero.slim{min-height:150px}
+.fchip{display:inline-flex;align-items:center;gap:8px;background:var(--canvas);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:500;box-shadow:0 0 0 4px rgba(255,255,255,.4),0 12px 28px -14px rgba(10,14,22,.5);align-self:flex-start;white-space:nowrap}
+.fchip em{font-style:normal;color:var(--tok)}
+.hero .chips2{display:grid;gap:10px;justify-items:end;align-self:stretch;align-content:start}
+.insight{background:#dfe2e6 var(--scene) center/cover no-repeat;box-shadow:none;padding:20px;justify-content:flex-end;color:var(--ink);min-height:260px}
+.insight::after{display:none}
+.insight .ic{background:var(--canvas);border-radius:14px;padding:16px;box-shadow:var(--frost);display:grid;gap:8px}
+.insight .k{background:var(--acc-soft);color:var(--acc-ink);backdrop-filter:none}
+.insight b{font-size:40px;color:var(--ink)}
+.insight p{color:var(--mute)}
+.insight .btn{background:var(--btn);color:var(--btn-ink);margin-top:4px}
+@media(max-width:600px){.hero{padding:14px;min-height:0;padding-top:120px}.hero .chips2{position:absolute;top:14px;left:14px;right:14px;justify-items:start}.hero .head{width:100%}}
+@media(prefers-reduced-motion:reduce){.stat{transition:none}}
 </style>
 </head>
 <body>
@@ -293,9 +329,12 @@ tbody tr.on{background:color-mix(in srgb,var(--acc-soft) 60%,transparent)}
 
     <!-- TODAY -->
     <section class="view" id="v-today">
-      <div class="head">
+      <div class="scene s-storm hero">
+        <div class="head">
         <div><h1>Today <span class="badge live">Live</span></h1><div class="sub">Sunday, Dec 6 · answering 24/7 · sample workspace for a fictional roofer</div></div>
         <div class="btns"><button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Export</button><button class="btn p" id="testCall"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Place a test call</button></div>
+      </div>
+        <div class="chips2" aria-hidden="true"><span class="fchip" id="heroStorm"><span class="dot"></span>Storm mode on · hail within <em>20 mi</em></span><span class="fchip">Next visit <span class="mono">Mon 8:00</span></span></div>
       </div>
 
       <section class="box" aria-label="Storm mode rules">
@@ -311,12 +350,12 @@ tbody tr.on{background:color-mix(in srgb,var(--acc-soft) 60%,transparent)}
           <header><div><h2>When homeowners call</h2><p>Last 7 days, by hour of day · 39% came outside office hours</p></div><div class="legend" style="margin-left:auto"><span><i style="background:var(--acc)"></i>Booked</span><span><i style="background:color-mix(in srgb,var(--amber) 55%,var(--canvas))"></i>Other calls</span></div></header>
           <div class="hours"><div class="hbars" id="hbars"></div><div class="hax"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>
         </section>
-        <aside class="insight">
+        <aside class="insight s-dawn"><div class="ic">
           <span class="k"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg>Ridgecall insight</span>
           <b id="insN">3</b>
           <p>jobs booked before 8 AM today, while your office was closed. Without Ridgecall they would have reached voicemail.</p>
           <a class="btn" href="#calls" id="insBtn">Review these calls</a>
-        </aside>
+        </div></aside>
       </div>
 
       <div>
@@ -357,7 +396,8 @@ tbody tr.on{background:color-mix(in srgb,var(--acc-soft) 60%,transparent)}
 
     <!-- RESCUE -->
     <section class="view" id="v-rescue">
-      <div class="head"><div><h1>Missed-call rescue</h1><div class="sub">Callers who hung up early or dropped. Ridgecall texts them within a minute so the lead isn't lost.</div></div></div>
+      <div class="scene s-dusk hero slim"><div class="head"><div><h1>Missed-call rescue</h1><div class="sub">Callers who hung up early or dropped. Ridgecall texts them within a minute so the lead isn't lost.</div></div></div>
+        <div class="chips2" aria-hidden="true"><span class="fchip"><span class="dot"></span>Texted back in <span class="mono">0:42</span> on average</span></div></div>
       <div class="two">
         <section class="box"><header><h2>Follow-ups</h2><p id="rescueN"></p></header><div class="scroll"><table>
           <thead><tr><th>Caller</th><th>What happened</th><th>Status</th><th class="r">Action</th></tr></thead>
@@ -518,7 +558,7 @@ const tabs=(arr,cur,src,attr)=>arr.map(x=>`<button class="tab ${x===cur?"on":""}
 function renderStorm(){
   const r=storm?[["Where","Hail or wind alert","within","20 miles of your service area"],["AND","Ask first","about","insurance claim status"],["AND","Request","damage photos","by text during the call"],["AND","Space inspections","every","15 minutes, in route order"]]:[["Where","Storm mode","is","off"],["AND","Calls follow","your","normal call script"]];
   $("stormRules").innerHTML=r.map(([o,a,b,c])=>`<div class="rule"><span class="op ${o==="Where"?"w":""}">${o}</span><div class="exp"><b>${a}</b><span>${b}</span><em>${c}</em></div></div>`).join("");
-  $("stormDot").className="dot"+(storm?"":" off");$("stormState").textContent=storm?"Auto-on":"Off";
+  $("stormDot").className="dot"+(storm?"":" off");$("stormState").textContent=storm?"Auto-on":"Off";$("heroStorm").innerHTML=storm?'<span class="dot"></span>Storm mode on · hail within <em>20 mi</em>':'<span class="dot off"></span>Storm mode off · normal hours';
   $("stormNote").textContent=storm?"Turned on today 5:48 AM by a weather alert · 3 calls handled in storm mode":"Turns on automatically with the next hail or wind alert";
 }
 function renderToday(){
