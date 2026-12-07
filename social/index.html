@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridgecall social set</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Social set: Dribbble shots (800x600 @2x), LinkedIn carousel (1080x1350), Facebook post (1080x1080).
+   Same presentation language as the Behance case study. */
+:root{--bg:#f7f7f7;--ink:#0f0f0e;--ink2:#3f3e3a;--mute:#8b8a86;--line:#e6e5e1;--acc:#e0552f;--grad:linear-gradient(90deg,#a9c2ec,#d9b3c0 45%,#f39b7c)}
+*{box-sizing:border-box;margin:0}
+body{background:#ccc;font-family:Geist,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.f{position:relative;overflow:hidden;isolation:isolate;background:var(--bg);flex:none}
+.dr{width:800px;height:600px}.li{width:1080px;height:1350px}.fb{width:1080px;height:1080px}
+img{display:block}
+.mock{position:absolute;margin:0}.mock>.base{width:100%;height:auto}
+.mscr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#0d0d0e}
+.mscr>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tile{position:absolute;border-radius:20px;overflow:hidden;background:#fff}
+.mist{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(rgba(237,241,242,0),#e7ecec 80%);z-index:2}
+.grid-bg{background-color:#fff;background-image:linear-gradient(#f0f0ee 1px,transparent 1px),linear-gradient(90deg,#f0f0ee 1px,transparent 1px);background-size:40px 40px}
+.gw{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt{font:300 64px/1.05 Geist;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-bottom:6px}
+.eb{font:400 22px Geist;color:var(--ink2)}
+.disp{font-family:Archivo;font-stretch:82%;font-weight:700;letter-spacing:-.035em;line-height:.96}
+.disp em{font-style:normal;color:var(--acc)}
+.lg{display:flex;align-items:center;gap:10px;font:650 26px Geist;letter-spacing:-.03em;color:#14130f}
+.ncard{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 0 0 6px rgba(255,255,255,.4),0 30px 50px -20px rgba(10,14,22,.55)}
+.ncard .h{display:flex;align-items:center;gap:10px;font:500 15px Geist}
+.ncard .h small{margin-left:auto;color:var(--mute);font:400 13px Geist}
+.ncard .ic{width:30px;height:30px;border-radius:8px;background:#14130f;display:grid;place-items:center}
+.ncard p{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.ncard .t{display:flex;gap:7px;margin-top:12px}
+.tg{font:500 12.5px Geist;border-radius:6px;padding:3px 9px}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:9px 14px;font:500 15px Geist;white-space:nowrap;box-shadow:0 0 0 5px rgba(255,255,255,.4),0 14px 30px -14px rgba(10,14,22,.5)}
+.chip em{font-style:normal;color:#3b5bdb}
+.dot{width:8px;height:8px;border-radius:50%;background:#15803d;box-shadow:0 0 0 4px #e3f3e8}
+.phone{position:absolute;border-radius:44px;background:#111;padding:8px;box-shadow:0 0 0 1.5px #3a3a3a,0 50px 70px -24px rgba(20,30,40,.55)}
+.phone>img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px}
+.phone i{position:absolute;left:50%;top:17px;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#111}
+/* LinkedIn chrome */
+.li .pad{position:absolute;inset:0;padding:90px 80px}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font:400 18px Geist;color:var(--mute);z-index:5}
+.foot .lg{font-size:20px}
+.dark{background:#0d0d0e;color:#f2f1ec}.dark .foot{color:#8f8b83}.dark .foot .lg{color:#f2f1ec}
+.card{background:#fff;border-radius:22px;padding:34px 36px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 50px -30px rgba(0,0,0,.25)}
+.x{font:500 17px Geist;color:var(--acc)}
+.step{display:flex;gap:22px;align-items:center;background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 34px -24px rgba(0,0,0,.25)}
+.step b{font:500 18px "Geist Mono";color:var(--acc);width:34px}
+.step span{font:400 26px Geist;letter-spacing:-.01em}
+.vflow{position:relative;display:grid;gap:26px;justify-items:start;margin-top:70px;padding-left:40px}
+.vflow::before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:2px;background:linear-gradient(#a9c2ec,#f39b7c)}
+.vflow div{position:relative;background:#fff;border-radius:14px;padding:18px 24px;font:400 25px Geist;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 30px -20px rgba(0,0,0,.25)}
+.vflow div::before{content:"";position:absolute;left:-33px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid #e9b49e}
+.vflow .hl{background:linear-gradient(90deg,#c4d4f2,#f6c9a9 60%,#f6a98d)}
+.vflow .o{background:#fde5dc;color:#a83e1c}
+.sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.sw div{height:170px;border-radius:18px;padding:18px 20px;display:flex;align-items:flex-end;font:400 15px "Geist Mono";color:rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 28 28"><path d="M2 17 14 6l12 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19.5" r="3.2" fill="#e0552f"/></symbol></svg>
+
+<!-- ============ DRIBBBLE (800x600, export 2x) ============ -->
+<div class="f dr d1" data-name="dribbble-1-dashboard">
+  <style>
+  .d1{background:radial-gradient(70% 90% at 0% 0%,#a9c2ec 0,transparent 60%),radial-gradient(80% 90% at 100% 100%,#f39b7c 0,transparent 60%),#e7c3c8}
+  .d1::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .d1 .sc{position:absolute;left:50%;top:50%;width:1000px;height:625px;margin:-312px 0 0 -500px;transform-style:preserve-3d;transform:translate(30px,40px) scale(.74) rotateX(50deg) rotateZ(-34deg)}
+  .d1 .pl{position:absolute;border-radius:18px;overflow:hidden;background:#fff}
+  .d1 .pl img{width:100%;display:block}
+  .d1 .base{inset:0;box-shadow:0 0 0 10px rgba(255,255,255,.35),-40px 60px 80px -10px rgba(90,40,40,.35)}
+  .d1 .fl{box-shadow:-30px 50px 50px -10px rgba(60,30,40,.38),0 0 0 6px rgba(255,255,255,.5)}
+  .d1 .live{position:absolute;left:40px;top:40px;z-index:5;display:flex;align-items:center;gap:12px;background:#0f0f0e;color:#f2f1ec;border-radius:999px;padding:10px 18px 10px 10px;font:500 15px Geist;box-shadow:0 24px 40px -16px rgba(60,20,20,.6)}
+  .d1 .live .av{width:32px;height:32px;border-radius:50%;background:#e0552f;display:grid;place-items:center}
+  .d1 .live small{color:#9c988f;font:400 13px "Geist Mono"}
+  .d1 .wv{display:flex;align-items:center;gap:3px;height:20px}
+  .d1 .wv b{width:3px;border-radius:2px;background:#f39b7c}
+  </style>
+  <div class="sc">
+    <div class="pl base"><img src="../img/shot-today.jpg" alt=""></div>
+    <div class="pl fl" style="left:640px;top:40px;width:340px;transform:translateZ(110px)"><img src="../img/b/c-sms.jpg" alt=""></div>
+    <div class="pl fl" style="left:120px;top:150px;width:390px;transform:translateZ(150px)"><img src="../img/b/c-rescue.jpg" alt=""></div>
+    <div class="pl fl" style="left:590px;top:430px;width:300px;height:169px;transform:translateZ(190px)"><img src="../img/b/c-insight.jpg" alt="" style="width:331px;max-width:none;margin:-24px 0 0 -16px"></div>
+  </div>
+  <div class="live"><span class="av"><svg width="16" height="16" style="color:#fff"><use href="#logo"/></svg></span>Ridgecall answering<span class="wv"><b style="height:7px"></b><b style="height:14px"></b><b style="height:20px"></b><b style="height:10px"></b><b style="height:17px"></b><b style="height:8px"></b><b style="height:15px"></b><b style="height:6px"></b></span><small>00:42</small></div>
+</div>
+
+<div class="f dr" data-name="dribbble-2-mobile">
+  <div class="tile" style="left:14px;top:14px;width:372px;height:572px;background:#0d0d0e;display:grid;place-items:center">
+    <div class="ncard" style="width:300px">
+      <div class="h"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#logo"/></svg></span>Ridgecall<small>now</small></div>
+      <p><b style="font-weight:500;color:#14130f">Booked:</b> storm inspection Mon 8:00 for Dana Whitlock. Insurance claim open, 4 photos.</p>
+      <div class="t"><span class="tg" style="background:#fdeee8;color:#b8401c">Booked</span><span class="tg" style="background:#eef1ff;color:#3b5bdb">Reply 1 to reassign</span></div>
+    </div>
+  </div>
+  <div class="tile" style="left:398px;top:14px;width:388px;height:572px;background:#e2e7e8">
+    <figure class="mock" style="left:-204px;top:-110px;width:760px" data-w="682">
+      <img class="base" src="../img/b/m-phone.webp" alt="" width="682" height="768">
+      <div class="mscr" data-quad="137,118 367,94 576,620 357,672" data-src="390,844" style="border-radius:50px"><img src="../img/shot-phone.jpg" alt=""></div>
+    </figure>
+  </div>
+</div>
+
+<div class="f dr" data-name="dribbble-3-tablet">
+  <figure class="mock" style="left:-164px;top:-6px;width:1100px" data-w="1376">
+    <img class="base" src="../img/b/m-tablet.webp" alt="" width="1376" height="768">
+    <div class="mscr" data-quad="232,302 895,119 1179,391 437,619" data-src="1440,1000" style="border-radius:14px"><img src="../img/b/app-jobs-1000.jpg" alt=""></div>
+  </figure>
+</div>
+
+<div class="f dr" data-name="dribbble-4-storm-mode" style="background:#7d8f99 url(../img/storm-day.webp) center/cover">
+  <div style="position:absolute;left:50px;right:50px;top:150px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 7px rgba(255,255,255,.42),0 30px 60px -24px rgba(10,14,22,.5)"><img src="../img/b/c-storm.jpg" alt="" style="width:100%"></div>
+  <span class="chip" style="left:60px;top:60px"><span class="dot"></span>Hail alert within <em>20 mi</em></span>
+  <span class="chip" style="right:70px;bottom:120px">Ask about <em>insurance</em> first</span>
+  <span class="chip" style="left:110px;bottom:70px">Visits every <em>15 min</em></span>
+</div>
+
+<!-- ============ LINKEDIN CAROUSEL (1080x1350) ============ -->
+<div class="f li" data-name="linkedin-01">
+  <div class="pad">
+    <div class="lg"><svg width="30" height="30"><use href="#logo"/></svg>Ridgecall</div>
+    <p class="eb" style="margin-top:80px">New product design case study</p>
+    <p class="disp" style="font-size:112px;margin-top:20px">The phone rings. The roofer is <em>on the roof.</em></p>
+  </div>
+  <div class="tile" style="left:60px;top:700px;width:960px;height:700px;background:#e2e7e8;border-radius:28px 28px 0 0">
+    <figure class="mock" style="left:40px;top:-120px;width:1000px" data-w="682">
+      <img class="base" src="../img/b/m-phone.webp" alt="" width="682" height="768">
+      <div class="mscr" data-quad="137,118 367,94 576,620 357,672" data-src="390,844" style="border-radius:58px"><img src="../img/shot-phone.jpg" alt=""></div>
+    </figure>
+  </div>
+  <span style="position:absolute;right:80px;top:96px;font:400 20px Geist;color:var(--mute)">Swipe →</span>
+</div>
+
+<div class="f li" data-name="linkedin-02">
+  <div class="pad">
+    <p class="eb">The problem</p><h2 class="gt" style="margin-top:10px">Why roofers lose jobs</h2>
+    <div style="display:grid;gap:18px;margin-top:60px">
+      <div class="card"><p style="font:400 30px Geist;letter-spacing:-.01em">Voicemail</p><p style="font-size:20px;color:var(--mute);margin-top:8px">Most callers hang up and dial the next roofer.</p><p class="x" style="margin-top:16px">✕ Lead lost</p></div>
+      <div class="card"><p style="font:400 30px Geist;letter-spacing:-.01em">Answering service</p><p style="font-size:20px;color:var(--mute);margin-top:8px">A person picks up, but only takes a message.</p><p class="x" style="margin-top:16px">✕ No booking</p></div>
+      <div class="card"><p style="font:400 30px Geist;letter-spacing:-.01em">Generic AI receptionist</p><p style="font-size:20px;color:var(--mute);margin-top:8px">Books slots, never asks about leaks or insurance.</p><p class="x" style="margin-top:16px">✕ Wrong questions</p></div>
+      <div class="card" style="background:#0d0d0e;color:#f2f1ec;margin-top:10px"><p style="font:400 17px Geist;color:#9b978e">How might we</p><p style="font:300 38px/1.2 Geist;letter-spacing:-.02em;margin-top:12px">make sure every homeowner who calls gets <span class="gw">booked</span>, without the owner climbing down the ladder?</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>2 / 8</span></div>
+</div>
+
+<div class="f li" data-name="linkedin-03" style="background:linear-gradient(#f7f7f7 40%,#e9edee 62%)">
+  <div class="pad">
+    <p class="eb">The solution</p><h2 class="gt" style="margin-top:10px">Ridgecall answers every call</h2>
+    <div style="display:grid;gap:14px;margin-top:50px;width:620px">
+      <div class="step"><b>01</b><span>Answers in the company's name</span></div>
+      <div class="step"><b>02</b><span>Asks what a roofer would ask</span></div>
+      <div class="step"><b>03</b><span>Books the inspection</span></div>
+      <div class="step"><b>04</b><span>Texts the owner a summary</span></div>
+    </div>
+  </div>
+  <figure class="mock" style="left:330px;top:600px;width:900px" data-w="684">
+    <img class="base" src="../img/b/m-laptilt.webp" alt="" width="684" height="768" style="-webkit-mask-image:linear-gradient(transparent,#000 180px);mask-image:linear-gradient(transparent,#000 180px)">
+    <div class="mscr" data-quad="179,190 501,91 567,365 238,443" data-src="1440,900" style="border-radius:8px"><img src="../img/b/app-calls.jpg" alt=""></div>
+  </figure>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>3 / 8</span></div>
+</div>
+
+<div class="f li" data-name="linkedin-04" style="background:#7d8f99 url(../img/storm-day.webp) center/cover">
+  <div class="pad" style="color:#fff">
+    <p class="eb" style="color:rgba(255,255,255,.85)">Signature feature</p>
+    <p class="disp" style="font-size:130px;margin-top:16px">Storm mode</p>
+    <p style="font-size:26px;line-height:1.4;margin-top:24px;width:760px;color:rgba(255,255,255,.92)">Switches on with a hail alert. Every rule reads like a sentence, so the owner knows exactly what Ridgecall will do.</p>
+  </div>
+  <div style="position:absolute;left:60px;right:60px;top:690px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 8px rgba(255,255,255,.42),0 30px 60px -24px rgba(10,14,22,.5)"><img src="../img/b/c-storm.jpg" alt="" style="width:100%"></div>
+  <span class="chip" style="left:80px;top:1010px;font-size:19px"><span class="dot"></span>Hail alert within <em>20 mi</em></span>
+  <span class="chip" style="right:80px;top:1080px;font-size:19px">Ask about <em>insurance</em> first</span>
+  <div class="foot" style="color:rgba(255,255,255,.85)"><span class="lg" style="color:#fff"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>4 / 8</span></div>
+</div>
+
+<div class="f li" data-name="linkedin-05">
+  <div class="pad">
+    <p class="eb">Mapping the</p><h2 class="gt" style="margin-top:10px">Core user flow</h2>
+    <div class="vflow">
+      <div class="hl">Incoming call</div>
+      <div>Ridgecall answers</div>
+      <div>Roofer questions: leak, insurance, photos</div>
+      <div>Book inspection</div>
+      <div class="o">Owner gets a text</div>
+      <div>Reply to reassign or reschedule</div>
+    </div>
+  </div>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>5 / 8</span></div>
+</div>
+
+<div class="f li dark" data-name="linkedin-06">
+  <div class="pad">
+    <p class="eb" style="color:#b9b5ab">Built for the job site</p>
+    <p class="disp" style="font-size:100px;margin-top:16px;color:#f2f1ec">Readable in a glove, <em>in sunlight.</em></p>
+  </div>
+  <div class="phone" style="left:110px;top:520px;width:350px;height:720px;transform:rotate(-6deg)"><img src="../img/b/app-phone-calls.jpg" alt=""><i></i></div>
+  <div class="ncard" style="position:absolute;left:450px;top:760px;width:500px;z-index:3">
+    <div class="h"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#logo"/></svg></span>Ridgecall<small>now</small></div>
+    <p style="font-size:19px"><b style="font-weight:500;color:#14130f">Booked:</b> storm inspection Mon 8:00 for Dana Whitlock. Insurance claim open, 4 photos.</p>
+    <div class="t"><span class="tg" style="background:#fdeee8;color:#b8401c;font-size:15px">Booked</span><span class="tg" style="background:#eef1ff;color:#3b5bdb;font-size:15px">Reply 1 to reassign</span></div>
+  </div>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>6 / 8</span></div>
+</div>
+
+<div class="f li" data-name="linkedin-07">
+  <div class="pad">
+    <p class="eb">Visual identity</p><h2 class="gt" style="margin-top:10px">Trade signage, calm software</h2>
+    <p style="font:700 330px/1 Archivo;font-stretch:82%;letter-spacing:-.04em;margin-top:30px;-webkit-mask-image:linear-gradient(#000 45%,transparent 98%);mask-image:linear-gradient(#000 45%,transparent 98%)">Aa</p>
+    <p style="font-size:21px;color:var(--mute);width:760px;line-height:1.5">Archivo semi-condensed for headlines, Geist for the interface, Geist Mono for times and prices.</p>
+    <div class="sw" style="margin-top:44px">
+      <div style="background:linear-gradient(90deg,#9fb6e6,#e9c7b8 55%,#f08d6a);grid-column:span 2">Storm to dawn</div>
+      <div style="background:#14130f;color:#fff">14130F</div>
+      <div style="background:#3b5bdb;color:#fff">3B5BDB</div>
+      <div style="background:#e0552f;color:#fff">E0552F</div>
+      <div style="background:#15803d;color:#fff">15803D</div>
+    </div>
+  </div>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>7 / 8</span></div>
+</div>
+
+<div class="f li" data-name="linkedin-08">
+  <div class="pad">
+    <p class="eb">Want the full story?</p>
+    <p class="disp" style="font-size:104px;margin-top:16px">Full case study <em>on Behance.</em></p>
+    <p style="font-size:24px;color:var(--ink2);margin-top:26px">Research, sitemap, user flow, UI and the live prototype. Link in the comments.</p>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;top:570px;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.45)"><img src="../behance/00-thumbnail.jpg" alt="" style="width:100%"></div>
+  <div class="foot"><span class="lg"><svg width="24" height="24"><use href="#logo"/></svg>Ridgecall</span><span>Self-initiated concept</span></div>
+</div>
+
+<!-- ============ FACEBOOK (1080x1080) ============ -->
+<div class="f fb" data-name="facebook-post" style="background:radial-gradient(120% 90% at 30% 10%,#f3f5f5 0,#dfe5e6 60%,#cfd8da 100%)">
+  <div style="position:absolute;left:70px;top:64px;right:70px;z-index:4">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lg" style="font-size:30px"><svg width="34" height="34"><use href="#logo"/></svg>Ridgecall</div><span style="font:400 18px Geist;color:var(--ink2);background:rgba(255,255,255,.7);border-radius:999px;padding:9px 18px">New UX/UI case study</span></div>
+    <p class="disp" style="font-size:84px;margin-top:44px;width:820px">Book the job while you're <em>still on the roof.</em></p>
+  </div>
+  <figure class="mock" style="left:-360px;top:330px;width:1500px;-webkit-mask-image:linear-gradient(transparent,#000 110px);mask-image:linear-gradient(transparent,#000 110px)" data-w="1376">
+    <img class="base" src="../img/b/m-cover.webp" alt="" width="1376" height="768">
+    <div class="mscr" data-quad="554,78 1199,134 1102,534 418,500" data-src="1440,900" style="border-radius:6px"><img src="../img/shot-today.jpg" alt=""></div>
+  </figure>
+  <div class="mist" style="height:240px;background:linear-gradient(rgba(223,229,230,0),#d5dddf 80%)"></div>
+  <div class="phone" style="right:70px;top:500px;width:270px;height:560px;transform:rotate(7deg);z-index:3;border-radius:46px"><img src="../img/b/app-phone-calls.jpg" alt=""><i></i></div>
+  <div class="ncard" style="position:absolute;left:70px;bottom:70px;width:400px;z-index:4">
+    <div class="h"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#logo"/></svg></span>Ridgecall<small>now</small></div>
+    <p><b style="font-weight:500;color:#14130f">Booked:</b> storm inspection Mon 8:00. Insurance claim open, 4 photos.</p>
+    <div class="t"><span class="tg" style="background:#fdeee8;color:#b8401c">Booked</span><span class="tg" style="background:#e7f6ec;color:#15803d">Lead score 92</span></div>
+  </div>
+</div>
+
+<script>
+const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
+const mul=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let t=0;for(let k=0;k<3;k++)t+=a[3*i+k]*b[3*k+j];c[3*i+j]=t}return c};
+const mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const basis=p=>{const m=[p[0],p[2],p[4],p[1],p[3],p[5],1,1,1];const v=mv(adj(m),[p[6],p[7],1]);return mul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])};
+const grow=(q,px)=>{const cx=(q[0]+q[2]+q[4]+q[6])/4,cy=(q[1]+q[3]+q[5]+q[7])/4;return q.map((v,i)=>v+Math.sign(v-(i%2?cy:cx))*px)};
+const place=()=>document.querySelectorAll(".mock").forEach(f=>{const base=f.querySelector(".base");const k=base.offsetWidth/(+f.dataset.w||1376);if(!k)return;
+  f.querySelectorAll(".mscr").forEach(s=>{const [sw,sh]=s.dataset.src.split(",").map(Number);const q=grow(s.dataset.quad.split(/[ ,]+/).map(Number),1.2).map(v=>v*k);
+    const t=mul(basis(q),adj(basis([0,0,sw,0,sw,sh,0,sh])));for(let i=0;i<9;i++)t[i]/=t[8];
+    s.style.width=sw+"px";s.style.height=sh+"px";s.style.transform=`matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`})});
+place();document.querySelectorAll(".mock .base").forEach(b=>b.addEventListener("load",place));
+</script>
+</body>
+</html>

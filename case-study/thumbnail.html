@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridgecall thumbnail</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Geist:wght@300..600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Behance project thumbnail, 808x632 (exported at 2x). Dense, colourful, readable at small size. */
+*{box-sizing:border-box;margin:0}
+body{background:#ddd}
+.th{position:relative;width:808px;height:632px;overflow:hidden;isolation:isolate;font-family:Geist,sans-serif;background:#59677a url(../img/storm-day.webp) center 30%/cover}
+.th::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(12,16,24,.72) 0,rgba(12,16,24,.35) 42%,rgba(12,16,24,0) 70%),linear-gradient(0deg,rgba(12,16,24,.45),transparent 40%);z-index:0}
+.stage{position:absolute;left:380px;top:122px;width:760px;perspective:1600px;z-index:1}
+.win{width:760px;border-radius:14px;overflow:hidden;background:#fff;transform:rotateY(-20deg) rotateX(9deg) rotateZ(2deg);transform-origin:left center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 8px rgba(255,255,255,.16),0 60px 90px -30px rgba(5,8,14,.75)}
+.win .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#f3f3f1}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:#dcdbd7}
+.win img{width:100%;display:block}
+.phone{position:absolute;left:318px;top:282px;width:172px;height:356px;border-radius:32px;background:#111;padding:6px;transform:rotate(-8deg);z-index:3;
+  box-shadow:0 0 0 1.5px #444,0 40px 60px -20px rgba(5,8,14,.75)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block}
+.phone i{position:absolute;left:50%;top:12px;width:52px;height:15px;margin-left:-26px;border-radius:10px;background:#111}
+.chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:10px;padding:8px 12px;font:500 12.5px Geist;color:#14130f;white-space:nowrap;
+  box-shadow:0 0 0 4px rgba(255,255,255,.28),0 16px 30px -12px rgba(5,8,14,.6)}
+.chip em{font-style:normal;color:#3b5bdb}
+.dot{width:7px;height:7px;border-radius:50%;background:#15803d;box-shadow:0 0 0 3px #e3f3e8}
+.kpi{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 20px 36px -14px rgba(5,8,14,.6)}
+.kpi small{display:block;font:400 11px Geist;color:#77736a}
+.kpi b{display:block;font:600 24px Geist;letter-spacing:-.02em;margin-top:2px;color:#14130f}
+.kpi span{font:500 11px Geist;color:#15803d;background:#e7f6ec;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.card{position:absolute;z-index:4;width:236px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 24px 40px -14px rgba(5,8,14,.65)}
+.card .h{display:flex;align-items:center;gap:8px;font:500 12px Geist}
+.card .h small{margin-left:auto;color:#8b8a86;font:400 10.5px Geist}
+.card .ic{width:22px;height:22px;border-radius:6px;background:#14130f;display:grid;place-items:center}
+.card p{margin-top:7px;font-size:11.5px;line-height:1.4;color:#3f3e3a}
+.card .t{display:flex;gap:5px;margin-top:8px}
+.tg{font:500 10.5px Geist;border-radius:5px;padding:2px 7px}
+.copy{position:absolute;left:40px;top:40px;z-index:5;color:#fff;width:330px}
+.lg{display:flex;align-items:center;gap:9px;font:650 21px Geist;letter-spacing:-.03em}
+.pill{display:inline-block;margin-top:26px;font:500 11.5px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+.h1{font:700 60px/0.92 Archivo;font-stretch:80%;letter-spacing:-.04em;margin-top:14px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.h1 em{font-style:normal;color:#ff8a5c}
+.sub{font-size:14px;line-height:1.45;color:rgba(255,255,255,.85);margin-top:14px;width:240px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 28 28"><path d="M2 17 14 6l12 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19.5" r="3.2" fill="#ff6a3d"/></symbol></svg>
+<div class="th" id="th">
+  <div class="copy">
+    <div class="lg"><svg width="26" height="26"><use href="#logo"/></svg>Ridgecall</div>
+    <span class="pill">UX/UI case study · SaaS</span>
+    <p class="h1">AI receptionist <em>for roofers</em></p>
+    <p class="sub">Answers every call while the crew is on the roof, and books the job.</p>
+  </div>
+  <a style="position:absolute;left:40px;bottom:40px;z-index:5;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#14130f;text-decoration:none;font:500 15px Geist;border-radius:12px;padding:12px 18px;box-shadow:0 18px 34px -14px rgba(5,8,14,.6)">View case study <span style="color:#e0552f;font-size:17px">→</span></a>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/b/app-jobs-1000.jpg" alt=""></div></div>
+  <div class="phone"><img src="../img/b/app-phone-calls.jpg" alt=""><i></i></div>
+  <span class="chip" style="left:470px;top:70px"><span class="dot"></span>Storm mode on · hail within <em>20 mi</em></span>
+  <div class="kpi" style="right:30px;top:300px"><small>Booked pipeline</small><b>$29,550<span>+38%</span></b></div>
+  <div class="card" style="left:500px;top:478px">
+    <div class="h"><span class="ic"><svg width="13" height="13" style="color:#fff"><use href="#logo"/></svg></span>New booking<small>now</small></div>
+    <p><b style="font-weight:500;color:#14130f">Dana Whitlock</b> · storm inspection Mon 8:00, insurance claim open</p>
+    <div class="t"><span class="tg" style="background:#fdeee8;color:#b8401c">Booked</span><span class="tg" style="background:#e7f6ec;color:#15803d">Lead score 92</span></div>
+  </div>
+</div>
+</body>
+</html>
