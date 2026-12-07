@@ -13,7 +13,7 @@
    COLOUR Ridgecall system: near-white ground, near-black ink, tile-orange #e0552f accent, storm blue for rule values, green for success
    TYPE Geist 400 for headings (large, tight), Geist Mono for chapter numbers and labels
    LAYOUT 1180px column; text in a 680px measure on the right of a sticky chapter label; screens break out full width; phone: single column */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fafaf9,#121211);--panel:light-dark(#f3f3f1,#1b1b1a);--card:light-dark(#fff,#1f1f1e);--sunk:light-dark(#f6f6f4,#262624);
 --ink:light-dark(#171717,#f2f2f0);--ink2:light-dark(#404040,#d4d4d2);--mute:light-dark(#6b6b68,#a3a3a0);--faint:light-dark(#a3a3a0,#6b6b68);
 --line:light-dark(#e6e6e3,#30302e);--line2:light-dark(#efefed,#282826);
@@ -234,6 +234,59 @@ h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;lett
 .spec td:nth-child(3){white-space:nowrap}
 @media(max-width:980px){.demos{grid-template-columns:1fr}.imgs{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mrule,.mcall.show,.mtoast,.paint,.msw,.msw::after{transition:none!important}}
+
+/* EDITORIAL PASS (Keel-style): fewer boxes, no mono caps, presentation boards, Flow paintings and device mockups */
+:root{--bg:#f6f5f2;--panel:#ecebe7;--line:#dddbd5;--line2:#e7e5e0}
+.eyebrow,.tag,.tbl thead th,.jr .h,.dec-b h5,.persona dt,.meta b,.tldr .card h4,.jr .emo,.sw small,.typo small{font-family:Geist,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.eyebrow{font-size:14px;color:var(--mute)}
+.tldr .card h4{font-size:14px;color:var(--ink);font-weight:500}
+.persona dt{font-size:12.5px;color:var(--mute)}
+.tbl thead th{font-size:12.5px}
+h2{font-size:clamp(32px,4vw,52px)}
+/* chapters: hairline header instead of sticky mono column */
+.ch-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.ch-label{position:static;display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;font:400 14px Geist,sans-serif;color:var(--mute)}
+.ch-label b{display:inline;font-size:14px;color:var(--ink);font-weight:500}
+.body{max-width:760px}
+/* de-boxed cards */
+.card,.card.pale,.ins .card,.ins .card:last-child{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0}
+.ins .card:last-child{padding-left:0}
+.ins .card:last-child h4{color:var(--acc)}
+.dec{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--ink)}
+.dec-h{padding:18px 0 0}.dec-b{border-top:0}.dec-b>div{padding:14px 24px 14px 0;border-right:0}.dec .see{padding:0 0 10px;justify-content:flex-start}
+.tbl{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--ink)}
+.tbl thead th{background:none}
+.tbl tr.us td{background:color-mix(in srgb,var(--acc-soft) 70%,transparent)}
+.scroll{border-radius:0}
+.ns{background:var(--panel);color:var(--ink);border-radius:16px}
+.ns .eyebrow,.ns p{color:var(--mute)}
+.hmw{border-left:3px solid var(--acc);padding:4px 0 4px 20px;display:grid;gap:8px;margin-top:10px}
+.hmw p{font:600 clamp(22px,2.4vw,30px)/1.2 Archivo,sans-serif;font-stretch:88%;letter-spacing:-.02em;color:var(--ink)}
+/* cover */
+.cover h1{font-size:clamp(46px,7.4vw,104px);line-height:.96;max-width:13ch;margin-top:18px}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;margin-top:clamp(40px,5vw,72px);align-items:start}
+.statement{font-size:clamp(22px,2.3vw,30px);line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.info{margin:0;display:grid}
+.info div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.info div:last-child{border-bottom:1px solid var(--line)}
+.info dt{color:var(--mute)}.info dd{margin:0;color:var(--ink)}
+/* mockups: Flow-generated device photo + real screenshot mapped onto the screen */
+.mock{position:relative;margin:0;border-radius:18px;overflow:hidden;isolation:isolate}
+.mock .base{display:block;width:100%;height:auto}
+.mock .mscr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff;visibility:hidden}
+.mock .mscr.on{visibility:visible}
+.mock .mscr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mock .notch{position:absolute;left:45%;top:0;width:10%;height:3.4%;background:#0d0d0d;border-radius:0 0 14px 14px}
+.board-phone .over{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:38%;display:grid;gap:12px}
+.board-phone .over b{font:600 clamp(20px,2.6vw,36px)/1.12 Archivo,sans-serif;font-stretch:88%;letter-spacing:-.02em;color:var(--ink)}
+/* painted plates */
+.plate{margin:0;display:grid;gap:12px}
+.plate img{display:block;width:100%;height:auto;border-radius:18px}
+.plate figcaption{font-size:14px;color:var(--mute);max-width:60ch}
+.pimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.persona{border-top:0!important;padding-top:0!important}
+.persona .who{display:block}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.board-phone .over{position:static;transform:none;max-width:none;padding:18px 4px 0}.board-phone{overflow:visible}}
 </style>
 </head>
 <body>
@@ -249,31 +302,36 @@ h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;lett
 <!-- COVER -->
 <section class="cover">
   <div class="wrap">
-    <div class="eyebrow rv">Product design case study · Self-initiated concept · 2026</div>
+    <div class="eyebrow rv">Ridgecall · product design case study</div>
     <h1 class="rv" style="--d:.06s">Turning missed calls into booked roofing jobs.</h1>
-    <p class="lede rv" style="--d:.12s">How I found a problem worth solving in small roofing companies and designed Ridgecall, an AI phone receptionist, from research to a working product and marketing site.</p>
-    <div class="meta rv" style="--d:.18s">
-      <div><b>Role</b>Product designer, end to end</div>
-      <div><b>Scope</b>Research, strategy, UX, UI, landing page</div>
-      <div><b>Platform</b>Web app, SMS, phone line</div>
-      <div><b>Output</b>Working prototype with 6 screens and a website</div>
-    </div>
-    <div class="scene rv" style="--d:.24s">
-      <div class="frame">
-        <div class="fbar"><i></i><i></i><i></i><span>ridgecall · Today</span><a href="../app/index.html">Open live →</a></div>
-        <div class="shot"><iframe src="../app/index.html#today" title="Ridgecall dashboard, Today screen" loading="lazy" tabindex="-1"></iframe></div>
-      </div>
-    </div>
+  </div>
+  <div class="wrap wide rv" style="--d:.14s">
+    <figure class="mock" data-quad="427.4,146.9 1034.5,149.3 1016.3,561.6 416.1,529.2" data-src="1440,900">
+      <img class="base" src="../img/mock-laptop.webp" alt="Ridgecall's Today dashboard on a laptop" width="1376" height="768">
+      <div class="mscr" style="border-radius:10px"><img src="../img/shot-today.jpg" alt=""><i class="notch"></i></div>
+    </figure>
+  </div>
+  <div class="wrap intro">
+    <p class="statement rv">Ridgecall is an AI phone receptionist for small roofing companies. It answers every call while the crew is up on a roof, asks what a roofer would ask, books the inspection, and texts the owner a summary.</p>
+    <dl class="info rv">
+      <div><dt>Client</dt><dd>Self-initiated concept</dd></div>
+      <div><dt>Category</dt><dd>Vertical SaaS · voice AI</dd></div>
+      <div><dt>Platform</dt><dd>Web app, SMS, phone line</dd></div>
+      <div><dt>Users</dt><dd>Owners and crews of 2–15 person roofing companies</dd></div>
+      <div><dt>My role</dt><dd>Research, strategy, UX, UI, landing page</dd></div>
+      <div><dt>Deliverables</dt><dd>Clickable prototype · marketing site · this case study</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- TLDR -->
-<section class="ch" style="padding-top:clamp(48px,6vw,80px)">
+<!-- AT A GLANCE -->
+<section class="ch glance" style="padding-top:clamp(56px,7vw,96px)">
   <div class="wrap">
     <div class="grid g3 tldr">
-      <div class="card rv"><h4>The problem</h4><p>Roofing owners are often the ones on the roof. Calls ring out, homeowners don't leave voicemails, and high-value jobs go to whoever answers first. Storms make it worse: call volume spikes when crews are busiest.</p></div>
-      <div class="card rv" style="--d:.08s"><h4>The solution</h4><p>An AI receptionist that answers every call, asks the questions a roofer would (leaks, insurance, photos), books inspections into the calendar, and texts the owner a summary they can act on from the ladder.</p></div>
-      <div class="card rv" style="--d:.16s"><h4>The outcome</h4><p>A clickable product with six working screens, a marketing site, and a validation plan with the metrics that would prove it works. This is a concept, so there are no customer results yet, and I say where I'm making assumptions.</p></div>
+      <div class="card rv"><h4>Problem</h4><p>Roofing owners are often the ones on the roof. Calls ring out, homeowners don't leave voicemails, and the job goes to whoever answers first. Storms make it worse.</p></div>
+      <div class="card rv" style="--d:.08s"><h4>Solution</h4><p>An AI receptionist that asks about leaks, insurance and photos, books inspections into the calendar, and texts the owner a summary they can act on from the ladder.</p></div>
+      <div class="card rv" style="--d:.16s"><h4>Outcome</h4><p>A working prototype and marketing site, plus a plan for proving it works. It's a concept, so there are no customer results yet; I mark my assumptions.</p></div>
     </div>
   </div>
 </section>
@@ -310,9 +368,10 @@ h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;lett
         <div class="card pale"><h4>Answering service</h4><p>A person answers, but takes a message. They can't qualify the job or book it.</p></div>
         <div class="card pale"><h4>Generic AI receptionist</h4><p>Books appointments, but doesn't know what a roofer needs to ask: active leak, insurance claim, roof age, photos.</p></div>
       </div>
-      <div class="card rv" style="margin-top:8px;box-shadow:0 0 0 1.5px var(--ink)"><span class="eyebrow">How might we</span><p style="font-size:clamp(19px,2vw,23px);color:var(--ink);letter-spacing:-.02em;line-height:1.35">How might we make sure every homeowner who calls gets booked, <strong style="font-weight:500">without the owner climbing down the ladder?</strong></p></div>
+      <div class="hmw rv"><span class="eyebrow">How might we</span><p style="font-size:clamp(19px,2vw,23px);color:var(--ink);letter-spacing:-.02em;line-height:1.35">How might we make sure every homeowner who calls gets booked, <strong style="font-weight:500">without the owner climbing down the ladder?</strong></p></div>
     </div>
   </div>
+<div class="wrap wide rv"><figure class="plate"><img src="../img/scene-roofer.webp" alt="Painting of a roofer kneeling on a shingle roof with his phone ringing beside him" loading="lazy" width="1376" height="768"><figcaption>The phone rings while both hands are busy. Most callers don't leave a voicemail.</figcaption></figure></div>
 </section>
 
 <!-- 03 USERS -->
@@ -326,11 +385,11 @@ h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;lett
   </div>
   <div class="wrap wide">
     <div class="grid g3">
-      <div class="card persona rv"><div class="who"><span class="av" style="background:#e0552f">S</span><div><h4>Sam, owner-operator</h4><small>Buyer · runs 2–3 crews</small></div></div>
+      <div class="card persona rv"><img class="pimg" src="../img/scene-office.webp" alt="Painting of a cluttered roofing office desk with a ringing phone" loading="lazy"><div class="who"><div><h4>Sam, owner-operator</h4><small>Buyer · runs 2–3 crews</small></div></div>
         <dl><dt>Job to be done</dt><dd>Keep the calendar full of good jobs without being tied to the phone.</dd><dt>Pains</dt><dd>Misses calls mid-job. Returns calls at night. Can't justify a full-time office hire.</dd><dt>Needs from Ridgecall</dt><dd>To trust it. See every call, step in on big jobs, and never be embarrassed by a bad answer.</dd></dl></div>
-      <div class="card persona rv" style="--d:.08s"><div class="who"><span class="av" style="background:#3b5bdb">J</span><div><h4>Jess, crew lead</h4><small>Daily user · on call</small></div></div>
+      <div class="card persona rv" style="--d:.08s"><img class="pimg" src="../img/storm-day.webp" alt="Painting of a hailstorm clearing over suburban rooftops" loading="lazy"><div class="who"><div><h4>Jess, crew lead</h4><small>Daily user · on call</small></div></div>
         <dl><dt>Job to be done</dt><dd>Show up to the right address knowing what to expect.</dd><dt>Pains</dt><dd>Vague notes, wrong addresses, getting paged for things that could wait until morning.</dd><dt>Needs from Ridgecall</dt><dd>Clean job details (roof type, photos, insurance) and pages only for real emergencies.</dd></dl></div>
-      <div class="card persona rv" style="--d:.16s"><div class="who"><span class="av" style="background:#171717">D</span><div><h4>Dana, homeowner</h4><small>Caller · after a hailstorm</small></div></div>
+      <div class="card persona rv" style="--d:.16s"><img class="pimg" src="../img/scene-leak.webp" alt="Painting of a ceiling leak dripping into a bucket in a living room" loading="lazy"><div class="who"><div><h4>Dana, homeowner</h4><small>Caller · after a hailstorm</small></div></div>
         <dl><dt>Job to be done</dt><dd>Get someone to look at the damage soon and know what to do about insurance.</dd><dt>Pains</dt><dd>Unsure whether to file a claim first. Calling several roofers. Nobody picks up.</dd><dt>Needs from Ridgecall</dt><dd>A fast, human-sounding answer, a booked time, and a confirmation by text.</dd></dl></div>
     </div>
   </div>
@@ -471,8 +530,15 @@ h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;lett
     <div class="ch-label"><b>09</b>Solution</div>
     <div class="body">
       <h2 class="rv">The product.</h2>
-      <p class="rv">Every screen below is the live prototype, not a static mock-up. Open any of them to click through.</p>
+      <p class="rv">Owners check Ridgecall from the roof, the truck and the kitchen table, so every screen works on a phone first. The screens further down are the live prototype, not static mock-ups: open any of them to click through.</p>
     </div>
+  </div>
+  <div class="wrap wide rv">
+    <figure class="mock board-phone" data-quad="870,98.4 1113,96.7 1123,613.5 879,620.6" data-src="390,844">
+      <img class="base" src="../img/mock-phone.webp" alt="Ridgecall's Today screen on a phone held in a work glove" width="1376" height="768" loading="lazy">
+      <div class="mscr" style="border-radius:44px"><img src="../img/shot-phone.jpg" alt=""></div>
+      <figcaption class="over"><span class="eyebrow">Built for the roof</span><b>Storm mode, the day's bookings and one big button, readable in a glove and in sunlight.</b></figcaption>
+    </figure>
   </div>
   <div class="wrap screens">
     <div class="scr rv">
@@ -692,6 +758,20 @@ if("IntersectionObserver" in window){
   els.forEach(el=>io.observe(el));
 }else els.forEach(el=>el.classList.add("in"));
 
+
+/* map real screenshots onto Flow device mockups (projective transform) */
+{
+const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
+const mul=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let t=0;for(let k=0;k<3;k++)t+=a[3*i+k]*b[3*k+j];c[3*i+j]=t}return c};
+const mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const basis=p=>{const m=[p[0],p[2],p[4],p[1],p[3],p[5],1,1,1];const v=mv(adj(m),[p[6],p[7],1]);return mul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])};
+const mocks=[...document.querySelectorAll(".mock[data-quad]")];
+const place=()=>mocks.forEach(f=>{const base=f.querySelector(".base"),scr=f.querySelector(".mscr");const k=base.clientWidth/1376;if(!k)return;
+  const [sw,sh]=f.dataset.src.split(",").map(Number);const q=f.dataset.quad.split(/[ ,]+/).map(Number).map(v=>v*k);
+  const t=mul(basis(q),adj(basis([0,0,sw,0,sw,sh,0,sh])));for(let i=0;i<9;i++)t[i]/=t[8];
+  scr.style.width=sw+"px";scr.style.height=sh+"px";scr.style.transform=`matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;scr.classList.add("on")});
+place();addEventListener("resize",place);mocks.forEach(f=>f.querySelector(".base").addEventListener("load",place));
+}
 /* motion demos */
 const sw=document.getElementById("dStormSw");
 if(sw){sw.addEventListener("click",()=>{const on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on);document.getElementById("dStorm").classList.toggle("on-storm",on);document.getElementById("dStormS").textContent=on?"Auto-on · weather alert":"Off · normal hours"});}
