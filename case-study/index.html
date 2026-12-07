@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgecall case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a product designer explaining their thinking to a hiring manager: plain, honest, decision-first
+   IDEA a long-form project page in the Behance case-study arc (problem → research → decisions → solution → proof), told as product problem solving
+   PICTURE numbered chapters, big statements, hairline cards, live screens of the real prototype in browser frames
+   COLOUR Ridgecall system: near-white ground, near-black ink, tile-orange #e0552f accent, storm blue for rule values, green for success
+   TYPE Geist 400 for headings (large, tight), Geist Mono for chapter numbers and labels
+   LAYOUT 1180px column; text in a 680px measure on the right of a sticky chapter label; screens break out full width; phone: single column */
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf9,#121211);--panel:light-dark(#f3f3f1,#1b1b1a);--card:light-dark(#fff,#1f1f1e);--sunk:light-dark(#f6f6f4,#262624);
+--ink:light-dark(#171717,#f2f2f0);--ink2:light-dark(#404040,#d4d4d2);--mute:light-dark(#6b6b68,#a3a3a0);--faint:light-dark(#a3a3a0,#6b6b68);
+--line:light-dark(#e6e6e3,#30302e);--line2:light-dark(#efefed,#282826);
+--acc:#e0552f;--acc-soft:light-dark(#fdeee8,#3a1f17);--acc-ink:light-dark(#b8401c,#ff9a7a);
+--tok:light-dark(#3b5bdb,#8fa6ff);--tok-soft:light-dark(#eef1ff,#1f2547);--ok:light-dark(#16a34a,#4ade80);--ok-soft:light-dark(#e7f6ec,#163322);
+--ring:0 0 0 1px light-dark(#ebebee,#2e2e2c);
+--float:0 2px 4px rgba(18,24,40,.08),0 1px 1px rgba(18,24,40,.04),0 0 0 1px light-dark(rgba(18,24,40,.08),rgba(255,255,255,.08));
+--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Geist,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+h4{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px;font-size:14px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+.top nav a{text-decoration:none;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,sans-serif;background:var(--card);box-shadow:var(--ring);text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn.k{background:var(--ink);color:var(--bg);box-shadow:none}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0}
+/* cover */
+.cover{padding:clamp(56px,8vw,104px) 0 0}
+.eyebrow{font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}
+.cover h1{font-size:clamp(40px,6vw,76px);max-width:16ch;margin-top:18px;letter-spacing:-.04em;line-height:1.02}
+.cover .lede{font-size:clamp(18px,1.7vw,21px);color:var(--ink2);max-width:58ch;margin-top:22px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--ring);margin-top:44px}
+.meta div{background:var(--card);padding:16px 18px;font-size:14.5px}
+.meta b{display:block;font:500 11.5px "Geist Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.scene{margin-top:40px;border-radius:14px;overflow:hidden;position:relative;padding:clamp(20px,4vw,56px) clamp(16px,5vw,72px) 0;background:
+ radial-gradient(120px 34px at 16% 18%,rgba(255,255,255,.85),transparent 70%),radial-gradient(180px 40px at 30% 26%,rgba(255,255,255,.6),transparent 70%),
+ radial-gradient(200px 46px at 80% 14%,rgba(255,255,255,.75),transparent 70%),linear-gradient(180deg,#8ea2c0 0%,#b9c3d6 34%,#ead3c4 66%,#f4a261 100%)}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 90V60l24-14 24 14v-6l34-22 34 22v8l20-12 22 12V48h8v-8h8v12l30-24 34 24v10l26-16 30 18v-8l34-22 34 22v12l20-10v50Z' fill='%23ffffff' fill-opacity='.35'/%3E%3Cpath d='M0 90V70l30-18 30 18v-4l38-24 38 24v6l18-10 22 12V60h8v-8h9v14l34-24 34 22v8l22-12 28 16v-6l34-20 34 22v14z' fill='%232a2230' fill-opacity='.22'/%3E%3C/svg%3E") center bottom/cover no-repeat;pointer-events:none}
+/* browser frame with a live screen */
+.frame{background:var(--card);border-radius:10px 10px 0 0;box-shadow:var(--float),0 30px 60px -30px rgba(18,24,40,.45);overflow:hidden;position:relative;z-index:1}
+.frame.full{border-radius:10px}
+.fbar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--mute)}
+.fbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.fbar span{margin-left:10px;font-family:"Geist Mono",monospace;font-size:11.5px}
+.fbar a{margin-left:auto;font-size:12.5px;color:var(--ink);text-decoration:none;font-weight:500}
+.fbar a:hover{text-decoration:underline}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sunk)}
+.shot.tall{aspect-ratio:16/11}
+.shot iframe{position:absolute;left:0;top:0;width:1440px;height:1000px;border:0;transform-origin:0 0;transform:scale(var(--s,.5));pointer-events:none}
+.shot.tall iframe{height:990px}
+/* chapters */
+.ch{padding:clamp(72px,9vw,128px) 0 0}
+.ch-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 48px}
+.ch-label{position:sticky;top:84px;align-self:start;font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--mute)}
+.ch-label b{display:block;font-size:13px;color:var(--acc);font-weight:500}
+.body{max-width:720px;display:grid;gap:18px}
+.body>p{color:var(--ink2)}
+.body h2{margin-bottom:6px}
+.wide{margin-top:36px}
+.big{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.025em;line-height:1.25;color:var(--ink)}
+.big em{font-style:normal;color:var(--acc)}
+.note{font-size:13.5px;color:var(--mute);border-left:2px solid var(--line);padding:2px 0 2px 14px}
+.tag{display:inline-block;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;border-radius:5px;padding:1px 7px;background:var(--sunk);box-shadow:var(--ring);color:var(--mute)}
+.tag.o{background:var(--acc-soft);color:var(--acc-ink);box-shadow:none}
+.tag.b{background:var(--tok-soft);color:var(--tok);box-shadow:none}
+.tag.g{background:var(--ok-soft);color:var(--ok);box-shadow:none}
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border-radius:8px;box-shadow:var(--ring);padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p,.card li{color:var(--mute);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.pale{background:var(--panel);box-shadow:none;border-radius:12px}
+.num{font:500 12px "Geist Mono",monospace;color:var(--faint)}
+.tldr .card h4{font:500 11.5px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.tldr .card p{color:var(--ink2);font-size:15.5px}
+/* persona */
+.persona .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px}
+.persona .who{display:flex;gap:12px;align-items:center}
+.persona .who small{display:block;color:var(--mute);font-size:13px}
+.persona dl{margin:4px 0 0;display:grid;gap:10px}
+.persona dt{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
+.persona dd{margin:2px 0 0;font-size:14.5px;color:var(--ink2)}
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--card);border-radius:10px;box-shadow:var(--ring);overflow:hidden}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl thead th{font:500 11.5px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);background:var(--sunk)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.us td{background:color-mix(in srgb,var(--acc-soft) 60%,var(--card))}
+.y{color:var(--ok);font-weight:500}.n{color:var(--faint)}.p{color:var(--acc-ink)}
+.scroll{overflow-x:auto;border-radius:10px}
+.scroll .tbl{min-width:760px}
+/* insight → principle */
+.ins{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:0}
+.ins .card{border-radius:8px}
+.ins .arr{display:grid;place-items:center;color:var(--faint)}
+.ins+.ins{margin-top:12px}
+.ins .card:first-child h4{font-weight:400;font-size:17px;letter-spacing:-.015em}
+.ins .card:last-child{background:var(--panel);box-shadow:none}
+.ins .card:last-child h4{color:var(--acc-ink)}
+/* journey */
+.jr{display:grid;grid-template-columns:120px repeat(5,minmax(0,1fr));gap:8px;font-size:13.5px}
+.jr .h{font:500 11.5px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);padding:6px 2px}
+.jr .rl{font-weight:500;padding:10px 2px;font-size:13.5px}
+.jr .c{background:var(--card);box-shadow:var(--ring);border-radius:8px;padding:10px 12px;color:var(--ink2)}
+.jr .c.bad{background:light-dark(#fff6f2,#2a1a14);box-shadow:inset 0 0 0 1px light-dark(#f6d9cc,#4a2a1e)}
+.jr .c.good{background:light-dark(#f3faf5,#14251a);box-shadow:inset 0 0 0 1px light-dark(#cfeedd,#1f4a2c)}
+.jr .emo{display:block;font-family:"Geist Mono",monospace;font-size:11px;color:var(--mute);margin-top:6px}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:24px}
+.node{background:var(--card);box-shadow:var(--float);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.node small{display:block;color:var(--mute);font-size:12px}
+.node.ai{box-shadow:var(--float),0 0 0 2px var(--acc)}
+.ar{color:var(--faint);font-size:18px}
+.split{display:grid;gap:6px}
+/* decision */
+.dec{background:var(--card);border-radius:10px;box-shadow:var(--ring);overflow:hidden}
+.dec+.dec{margin-top:20px}
+.dec-h{display:flex;gap:14px;align-items:baseline;padding:22px 24px 0}
+.dec-h .num{font-size:13px;color:var(--acc)}
+.dec-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:16px;border-top:1px solid var(--line2)}
+.dec-b>div{padding:18px 24px;border-right:1px solid var(--line2);font-size:14.5px;color:var(--ink2)}
+.dec-b>div:last-child{border-right:0}
+.dec-b h5{margin:0 0 8px;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.dec-b .chose h5{color:var(--ok)}
+.dec-b .trade h5{color:var(--acc-ink)}
+.dec-b ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.dec .see{display:flex;justify-content:flex-end;padding:0 24px 18px;font-size:13.5px}
+.dec .see a{text-decoration:none;font-weight:500}
+.dec .see a:hover{text-decoration:underline}
+/* screens */
+.screens{display:grid;gap:clamp(48px,6vw,80px);margin-top:44px}
+.scr{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.scr:nth-child(even){grid-template-columns:300px minmax(0,1fr)}
+.scr:nth-child(even) .frame{order:2}
+.ann{display:grid;gap:12px;position:sticky;top:84px;justify-items:start}
+.ann h3{font-size:22px}
+.ann p{color:var(--mute);font-size:15px}
+.ann ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:a}
+.ann li{counter-increment:a;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;color:var(--ink2)}
+.ann li::before{content:counter(a);width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:500 11.5px "Geist Mono",monospace;display:grid;place-items:center}
+/* system */
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw div{flex:1 1 90px;border-radius:8px;box-shadow:var(--ring);overflow:hidden;font-size:12px;background:var(--card)}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:8px 10px}
+.sw small{display:block;color:var(--mute);font-family:"Geist Mono",monospace;font-size:11px}
+.typo{display:grid;gap:8px}
+.typo div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line2);padding-bottom:8px}
+.typo small{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--mute);white-space:nowrap}
+/* metrics */
+.ns{background:#161616;color:#f2f2f0;border-radius:12px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
+.ns::before{content:"";position:absolute;right:-80px;top:-100px;width:320px;height:320px;background:radial-gradient(closest-side,rgba(224,85,47,.55),transparent);filter:blur(20px)}
+.ns *{position:relative}
+.ns .eyebrow{color:#a3a3a0}
+.ns h3{font-size:clamp(22px,2.4vw,28px);margin-top:10px;max-width:28ch}
+.ns p{color:#a3a3a0;font-size:14.5px;margin-top:10px;max-width:60ch}
+.mtbl td:first-child{font-weight:500;color:var(--ink)}
+/* end */
+.end{margin-top:clamp(80px,10vw,140px);padding:clamp(32px,5vw,64px);border-radius:14px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.end p{color:var(--mute);margin-top:12px;max-width:56ch}
+.end .row{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.js .rv{opacity:0}
+.js .rv.in{animation:up .8s var(--ease) both;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;animation:none!important}html{scroll-behavior:auto}}
+/* responsive */
+@media(max-width:980px){.ch-grid{grid-template-columns:1fr}.ch-label{position:static}.g4{grid-template-columns:1fr 1fr}.scr,.scr:nth-child(even){grid-template-columns:1fr}.scr:nth-child(even) .frame{order:0}.ann{position:static}.end{grid-template-columns:1fr}.jr{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}.jr .rl,.jr .corner{grid-column:1/-1}}
+@media(max-width:720px){.meta{grid-template-columns:1fr 1fr}.g2,.g3,.g4{grid-template-columns:1fr}.ins{grid-template-columns:1fr}.ins .arr{transform:rotate(90deg);height:28px}.dec-b{grid-template-columns:1fr}.dec-b>div{border-right:0;border-bottom:1px solid var(--line2)}.top nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17 14 6l12 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19.5" r="3.2" fill="#e0552f"/></svg>Ridgecall <span style="font-weight:400;color:var(--mute)">· Case study</span></a>
+    <nav aria-label="Chapters"><a href="#problem">Problem</a><a href="#research">Research</a><a href="#decisions">Decisions</a><a href="#solution">Solution</a><a href="#validation">Validation</a><a class="btn k" href="../app/index.html">Open prototype</a></nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="top">
+<!-- COVER -->
+<section class="cover">
+  <div class="wrap">
+    <div class="eyebrow rv">Product design case study · Self-initiated concept · 2026</div>
+    <h1 class="rv" style="--d:.06s">Turning missed calls into booked roofing jobs.</h1>
+    <p class="lede rv" style="--d:.12s">How I found a problem worth solving in small roofing companies and designed Ridgecall, an AI phone receptionist, from research to a working product and marketing site.</p>
+    <div class="meta rv" style="--d:.18s">
+      <div><b>Role</b>Product designer, end to end</div>
+      <div><b>Scope</b>Research, strategy, UX, UI, landing page</div>
+      <div><b>Platform</b>Web app, SMS, phone line</div>
+      <div><b>Output</b>Working prototype with 6 screens and a website</div>
+    </div>
+    <div class="scene rv" style="--d:.24s">
+      <div class="frame">
+        <div class="fbar"><i></i><i></i><i></i><span>ridgecall · Today</span><a href="../app/index.html">Open live →</a></div>
+        <div class="shot"><iframe src="../app/index.html#today" title="Ridgecall dashboard, Today screen" loading="lazy" tabindex="-1"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TLDR -->
+<section class="ch" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="grid g3 tldr">
+      <div class="card rv"><h4>The problem</h4><p>Roofing owners are often the ones on the roof. Calls ring out, homeowners don't leave voicemails, and high-value jobs go to whoever answers first. Storms make it worse: call volume spikes when crews are busiest.</p></div>
+      <div class="card rv" style="--d:.08s"><h4>The solution</h4><p>An AI receptionist that answers every call, asks the questions a roofer would (leaks, insurance, photos), books inspections into the calendar, and texts the owner a summary they can act on from the ladder.</p></div>
+      <div class="card rv" style="--d:.16s"><h4>The outcome</h4><p>A clickable product with six working screens, a marketing site, and a validation plan with the metrics that would prove it works. This is a concept, so there are no customer results yet, and I say where I'm making assumptions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 CONTEXT -->
+<section class="ch" id="context">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>01</b>Context</div>
+    <div class="body">
+      <h2 class="rv">Why this problem, and why now.</h2>
+      <p class="rv">I started by researching which B2B software was growing fastest. The clear trend was <strong>vertical AI agents</strong>: software that does one specific job for one industry, instead of a general assistant. AI voice receptionists for home services such as HVAC and plumbing were already attracting serious investment, which told me the need is real and buyers will pay.</p>
+      <p class="rv">Rather than join a crowded trade, I looked for one with the same pain and less attention. I scored trades on four questions:</p>
+      <div class="grid g2 rv">
+        <div class="card"><span class="num">A</span><h4>Is each call worth a lot?</h4><p>A roof repair or replacement is a big-ticket job, so one missed call is costly.</p></div>
+        <div class="card"><span class="num">B</span><h4>Is the work away from the phone?</h4><p>Crews work on roofs, often with both hands busy and a harness on.</p></div>
+        <div class="card"><span class="num">C</span><h4>Does demand come in spikes?</h4><p>Hail and wind storms create a wave of calls in a few days.</p></div>
+        <div class="card"><span class="num">D</span><h4>Is office help thin?</h4><p>Many roofing companies are owner-run crews without a full-time receptionist.</p></div>
+      </div>
+      <p class="note rv">Roofing scored highest on all four. This is desk research and reasoning, not interview data. Chapter 13 lists how I would validate it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="ch" id="problem">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>02</b>Problem</div>
+    <div class="body">
+      <p class="big rv">Small roofing companies lose high-value jobs because <em>the person who answers the phone is the same person standing on the roof.</em></p>
+      <p class="rv">When a homeowner calls and nobody picks up, they rarely wait. They go back to search results and call the next roofer. The owner calls back that evening and the job is gone. After a storm the same thing happens dozens of times in a week.</p>
+      <p class="rv">The fixes that exist today each fail in a different way:</p>
+      <div class="grid g3 rv">
+        <div class="card pale"><h4>Voicemail</h4><p>Free, but most callers hang up and call someone else.</p></div>
+        <div class="card pale"><h4>Answering service</h4><p>A person answers, but takes a message. They can't qualify the job or book it.</p></div>
+        <div class="card pale"><h4>Generic AI receptionist</h4><p>Books appointments, but doesn't know what a roofer needs to ask: active leak, insurance claim, roof age, photos.</p></div>
+      </div>
+      <div class="card rv" style="margin-top:8px;box-shadow:0 0 0 1.5px var(--ink)"><span class="eyebrow">How might we</span><p style="font-size:clamp(19px,2vw,23px);color:var(--ink);letter-spacing:-.02em;line-height:1.35">How might we make sure every homeowner who calls gets booked, <strong style="font-weight:500">without the owner climbing down the ladder?</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 USERS -->
+<section class="ch" id="research">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>03</b>Users</div>
+    <div class="body">
+      <h2 class="rv">Three people on every call.</h2>
+      <p class="rv">A call involves more than the caller. I mapped the three people whose needs the product has to balance. These are <strong>proto-personas</strong>: built from desk research to frame the design, and meant to be replaced by real interviews.</p>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <div class="grid g3">
+      <div class="card persona rv"><div class="who"><span class="av" style="background:#e0552f">S</span><div><h4>Sam, owner-operator</h4><small>Buyer · runs 2–3 crews</small></div></div>
+        <dl><dt>Job to be done</dt><dd>Keep the calendar full of good jobs without being tied to the phone.</dd><dt>Pains</dt><dd>Misses calls mid-job. Returns calls at night. Can't justify a full-time office hire.</dd><dt>Needs from Ridgecall</dt><dd>To trust it. See every call, step in on big jobs, and never be embarrassed by a bad answer.</dd></dl></div>
+      <div class="card persona rv" style="--d:.08s"><div class="who"><span class="av" style="background:#3b5bdb">J</span><div><h4>Jess, crew lead</h4><small>Daily user · on call</small></div></div>
+        <dl><dt>Job to be done</dt><dd>Show up to the right address knowing what to expect.</dd><dt>Pains</dt><dd>Vague notes, wrong addresses, getting paged for things that could wait until morning.</dd><dt>Needs from Ridgecall</dt><dd>Clean job details (roof type, photos, insurance) and pages only for real emergencies.</dd></dl></div>
+      <div class="card persona rv" style="--d:.16s"><div class="who"><span class="av" style="background:#171717">D</span><div><h4>Dana, homeowner</h4><small>Caller · after a hailstorm</small></div></div>
+        <dl><dt>Job to be done</dt><dd>Get someone to look at the damage soon and know what to do about insurance.</dd><dt>Pains</dt><dd>Unsure whether to file a claim first. Calling several roofers. Nobody picks up.</dd><dt>Needs from Ridgecall</dt><dd>A fast, human-sounding answer, a booked time, and a confirmation by text.</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 LANDSCAPE -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>04</b>Landscape</div>
+    <div class="body">
+      <h2 class="rv">Where the gap is.</h2>
+      <p class="rv">I compared the kinds of solution a roofer can choose today on what matters to Sam and Dana. I compared approaches rather than named products, because features change quickly.</p>
+    </div>
+  </div>
+  <div class="wrap wide rv">
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Approach</th><th>Answers 24/7</th><th>Handles storm spikes</th><th>Asks roofing questions</th><th>Books the job</th><th>Owner sees every call</th></tr></thead>
+        <tbody>
+          <tr><td>Voicemail</td><td class="p">Records only</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="p">If they listen</td></tr>
+          <tr><td>Human answering service</td><td class="y">Yes</td><td class="p">Queues, busy signals</td><td class="p">Script only</td><td class="n">Takes a message</td><td class="p">Emailed notes</td></tr>
+          <tr><td>Generic AI receptionist</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="p">Transcripts</td></tr>
+          <tr><td>Field-service CRM</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="p">Manual entry</td><td class="y">Yes</td></tr>
+          <tr class="us"><td><strong style="font-weight:500">Ridgecall</strong></td><td class="y">Yes</td><td class="y">Storm mode</td><td class="y">Leaks, insurance, photos</td><td class="y">Into the calendar</td><td class="y">Inbox + texts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px;max-width:720px">The gap: nothing combines a trade-specific conversation with booking and an owner view. That combination became the product's positioning.</p>
+  </div>
+</section>
+
+<!-- 05 INSIGHTS -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>05</b>Insights</div>
+    <div class="body">
+      <h2 class="rv">Four insights that shaped the design.</h2>
+      <p class="rv">Each insight became a design principle I used to settle arguments later.</p>
+      <div class="ins rv"><div class="card"><span class="num">INSIGHT 1</span><h4>Owners don't want call logs. They want booked jobs.</h4></div><div class="arr">→</div><div class="card"><span class="num">PRINCIPLE</span><h4>Show the booking, not the bot</h4><p>Lead every screen with outcomes: booked, needs a call back, info only.</p></div></div>
+      <div class="ins rv"><div class="card"><span class="num">INSIGHT 2</span><h4>A storm is the moment of truth. It's when most money is made and most calls are missed.</h4></div><div class="arr">→</div><div class="card"><span class="num">PRINCIPLE</span><h4>Calm in a storm</h4><p>The product changes behaviour by itself in a storm, and the owner can read exactly what changed.</p></div></div>
+      <div class="ins rv"><div class="card"><span class="num">INSIGHT 3</span><h4>Owners won't hand over their phone line unless they stay in control.</h4></div><div class="arr">→</div><div class="card"><span class="num">PRINCIPLE</span><h4>Never a dead end</h4><p>Every call has a handoff path to a person, and the owner sees and confirms every booking.</p></div></div>
+      <div class="ins rv"><div class="card"><span class="num">INSIGHT 4</span><h4>For roofing, insurance is the qualifying question. It decides the type of visit and its urgency.</h4></div><div class="arr">→</div><div class="card"><span class="num">PRINCIPLE</span><h4>Speak roofer</h4><p>Train the script on trade questions, in the words roofers use, not generic intake fields.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 JOURNEY -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>06</b>Journey</div>
+    <div class="body">
+      <h2 class="rv">Dana's call, before and after.</h2>
+      <p class="rv">Mapping one call end to end showed where the job is lost. It's not the work itself. It's the first two minutes.</p>
+    </div>
+  </div>
+  <div class="wrap wide rv">
+    <div class="jr">
+      <div class="corner"></div><div class="h">Notices damage</div><div class="h">Calls a roofer</div><div class="h">First 2 minutes</div><div class="h">Gets booked</div><div class="h">Follow-up</div>
+      <div class="rl">Today</div>
+      <div class="c">Sees shingles in the yard after hail.<span class="emo">worried</span></div>
+      <div class="c bad">Calls at 6 AM. Rings out to voicemail.<span class="emo">frustrated</span></div>
+      <div class="c bad">Hangs up, calls the next roofer in search.<span class="emo">job lost</span></div>
+      <div class="c bad">Books with whoever answered first.<span class="emo">—</span></div>
+      <div class="c bad">Owner calls back at 7 PM. Too late.<span class="emo">owner loses</span></div>
+      <div class="rl">With Ridgecall</div>
+      <div class="c">Same moment.<span class="emo">worried</span></div>
+      <div class="c good">Answered on the first ring, in the company's name.<span class="emo">relieved</span></div>
+      <div class="c good">Asked about leaks and insurance, sent a photo link.<span class="emo">understood</span></div>
+      <div class="c good">Inspection booked for Monday 8 AM, confirmed by text.<span class="emo">decided</span></div>
+      <div class="c good">Owner texted a summary, confirms the crew from the roof.<span class="emo">owner wins</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FLOW -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>07</b>System</div>
+    <div class="body">
+      <h2 class="rv">One call, three outcomes.</h2>
+      <p class="rv">I designed the product around a simple rule: every call ends in exactly one of three outcomes, and each outcome has a clear next action for a person. This kept the AI's job narrow and the interface easy to follow.</p>
+    </div>
+  </div>
+  <div class="wrap wide rv">
+    <div class="flow">
+      <div class="node">Homeowner calls<small>your existing number</small></div><span class="ar">→</span>
+      <div class="node ai">Ridgecall answers<small>script + storm rules</small></div><span class="ar">→</span>
+      <div class="split">
+        <div class="node"><span class="tag o">Booked</span> → texts owner → <b style="font-weight:500">Confirm with crew</b></div>
+        <div class="node"><span class="tag b">Call back</span> → owner callback slot or rescue text</div>
+        <div class="node"><span class="tag">Info</span> → answered, no action needed</div>
+      </div><span class="ar">→</span>
+      <div class="node">Job board<small>New lead → Inspection → Estimate → Won / Lost</small></div>
+    </div>
+    <p class="note" style="margin-top:14px;max-width:720px">Emergencies (active leaks) skip the queue: safety steps for the caller, an instant page to the on-call lead.</p>
+  </div>
+</section>
+
+<!-- 08 DECISIONS -->
+<section class="ch" id="decisions">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>08</b>Key decisions</div>
+    <div class="body">
+      <h2 class="rv">Decisions and trade-offs.</h2>
+      <p class="rv">This is where most of the work went. For each decision: the options I considered, what I chose, and what it cost.</p>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <article class="dec rv"><div class="dec-h"><span class="num">D1</span><h3>Organise the inbox by outcome, not by time</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>Chronological call log, like a phone app</li><li>Tabs by outcome: Booked, Call back, Info</li></ul></div><div class="chose"><h5>Chose</h5>Outcome tabs with counts, plus a lead score so the most valuable calls rise to the top.</div><div class="trade"><h5>Trade-off</h5>Less sense of time. I kept the received time on every row and a "New today" marker.</div></div>
+      <div class="see"><a href="../app/index.html#calls">See the Calls screen →</a></div></article>
+
+    <article class="dec rv"><div class="dec-h"><span class="num">D2</span><h3>Storm mode as readable rules, not a settings page</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>A panel of toggles and dropdowns</li><li>A full automation builder</li><li>Plain-language rules: "Where hail alert within 20 miles AND ask first about insurance…"</li></ul></div><div class="chose"><h5>Chose</h5>Sentence-style rules with highlighted values, so an owner can read exactly what will happen in a storm.</div><div class="trade"><h5>Trade-off</h5>Less flexible than a full builder. I limited it to four rule types that cover a storm, and can add more if users ask.</div></div>
+      <div class="see"><a href="../app/index.html#today">See Storm mode →</a></div></article>
+
+    <article class="dec rv"><div class="dec-h"><span class="num">D3</span><h3>Owner updates by text, not a mobile app</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>Native app with push notifications</li><li>Email summaries</li><li>SMS the owner can reply to</li></ul></div><div class="chose"><h5>Chose</h5>A short SMS after each booking. Reply to reassign, reschedule or call back. The web app is for deeper work.</div><div class="trade"><h5>Trade-off</h5>Text is limited, with no rich formatting. I designed a fixed, scannable summary format and link to the call for detail.</div></div>
+      <div class="see"><a href="../index.html#storm">See it on the site →</a></div></article>
+
+    <article class="dec rv"><div class="dec-h"><span class="num">D4</span><h3>Edit the AI like training a new receptionist</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>Expose the AI prompt as a text box</li><li>A form that mirrors how you'd train a person: greeting, services, questions in order, rules</li></ul></div><div class="chose"><h5>Chose</h5>The training form, with a live test-call preview that updates as you edit, and a clear unsaved-changes state.</div><div class="trade"><h5>Trade-off</h5>Power users can't write custom instructions. That's deliberate: a roofer shouldn't need prompt skills.</div></div>
+      <div class="see"><a href="../app/index.html#script">See the Call script screen →</a></div></article>
+
+    <article class="dec rv"><div class="dec-h"><span class="num">D5</span><h3>Rescue hang-ups with a text, carefully</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>Do nothing with dropped calls</li><li>Text every missed caller automatically</li><li>Text only callers who hung up during the call, with editable wording</li></ul></div><div class="chose"><h5>Chose</h5>A rescue text within a minute, only for dropped calls. The owner edits the wording, with a character count and preview.</div><div class="trade"><h5>Trade-off</h5>Fewer leads rescued than texting everyone, but less risk of feeling like spam or breaking texting consent rules.</div></div>
+      <div class="see"><a href="../app/index.html#rescue">See Missed-call rescue →</a></div></article>
+
+    <article class="dec rv"><div class="dec-h"><span class="num">D6</span><h3>Let owners calculate their own losses</h3></div>
+      <div class="dec-b"><div><h5>Options</h5><ul><li>Quote industry statistics on the landing page</li><li>A calculator where owners enter their own numbers</li></ul></div><div class="chose"><h5>Chose</h5>The calculator: calls per week, share missed, close rate, job value, compared with the plan price.</div><div class="trade"><h5>Trade-off</h5>No headline statistic to grab attention. But an owner's own number is more believable, and I didn't want to cite figures I couldn't verify.</div></div>
+      <div class="see"><a href="../index.html#cost">See the calculator →</a></div></article>
+  </div>
+</section>
+
+<!-- 09 SOLUTION -->
+<section class="ch" id="solution">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>09</b>Solution</div>
+    <div class="body">
+      <h2 class="rv">The product.</h2>
+      <p class="rv">Every screen below is the live prototype, not a static mock-up. Open any of them to click through.</p>
+    </div>
+  </div>
+  <div class="wrap screens">
+    <div class="scr rv">
+      <div class="frame full"><div class="fbar"><i></i><i></i><i></i><span>Today</span><a href="../app/index.html#today">Open live →</a></div><div class="shot tall"><iframe src="../app/index.html#today" title="Today screen" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="ann"><span class="tag o">Daily home</span><h3>Today</h3><p>What happened while you were on the roof, in one screen.</p><ol><li>Storm mode rules, readable as sentences, with an auto-on switch.</li><li>Calls answered, jobs booked, after-hours calls and pipeline value.</li><li>When homeowners call, by hour, showing how much demand falls outside office hours.</li></ol></div>
+    </div>
+    <div class="scr rv">
+      <div class="frame full"><div class="fbar"><i></i><i></i><i></i><span>Calls</span><a href="../app/index.html#calls">Open live →</a></div><div class="shot tall"><iframe src="../app/index.html#calls" title="Calls screen" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="ann"><span class="tag b">Triage</span><h3>Calls</h3><p>Every call, sorted by how likely it is to become a paid job.</p><ol><li>Outcome tabs with counts (decision D1).</li><li>A 10-segment lead score that reads at a glance.</li><li>Estimated job value, so big jobs get attention first.</li></ol></div>
+    </div>
+    <div class="scr rv">
+      <div class="frame full"><div class="fbar"><i></i><i></i><i></i><span>Jobs</span><a href="../app/index.html#jobs">Open live →</a></div><div class="shot tall"><iframe src="../app/index.html#jobs" title="Jobs board" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="ann"><span class="tag g">Pipeline</span><h3>Jobs</h3><p>Booked calls become jobs that move from lead to won, so the owner sees revenue, not just calls.</p><ol><li>Five stages that match how roofers sell.</li><li>Move cards forward or back, with undo.</li><li>Stage totals in dollars.</li></ol></div>
+    </div>
+    <div class="scr rv">
+      <div class="frame full"><div class="fbar"><i></i><i></i><i></i><span>Call script</span><a href="../app/index.html#script">Open live →</a></div><div class="shot tall"><iframe src="../app/index.html#script" title="Call script editor" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="ann"><span class="tag">Control</span><h3>Call script</h3><p>Training the AI like a new receptionist (decision D4).</p><ol><li>Greeting and after-hours line in the owner's words.</li><li>Services offered, with polite referrals for the rest.</li><li>Questions in order, plus a live test-call preview.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 SITE -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>10</b>Go-to-market</div>
+    <div class="body">
+      <h2 class="rv">Selling it to a roofer.</h2>
+      <p class="rv">The landing page follows the same insights. It leads with the owner's real situation ("the crew that's always on the roof"), shows the product working, lets owners calculate their own losses, and answers the questions a sceptical roofer asks: will callers know it's AI, does it quote prices, do I keep my number.</p>
+    </div>
+  </div>
+  <div class="wrap wide rv">
+    <div class="frame full"><div class="fbar"><i></i><i></i><i></i><span>ridgecall.com</span><a href="../index.html">Open live →</a></div><div class="shot"><iframe src="../index.html" title="Ridgecall landing page" loading="lazy" tabindex="-1"></iframe></div></div>
+  </div>
+</section>
+
+<!-- 11 SYSTEM -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>11</b>Visual system</div>
+    <div class="body">
+      <h2 class="rv">Calm, dense, readable on a phone in sunlight.</h2>
+      <p class="rv">Roofers check the app in bright light, between jobs, in a hurry. I chose neutral greys with one warm accent taken from roof-tile terracotta, high contrast, and a single typeface.</p>
+      <div class="sw rv">
+        <div><i style="background:#fafaf9;box-shadow:inset 0 -1px 0 #e6e6e3"></i><span>Ground<small>#FAFAF9</small></span></div>
+        <div><i style="background:#171717"></i><span>Ink<small>#171717</small></span></div>
+        <div><i style="background:#e0552f"></i><span>Tile accent<small>#E0552F</small></span></div>
+        <div><i style="background:#f4a261"></i><span>Amber<small>#F4A261</small></span></div>
+        <div><i style="background:#3b5bdb"></i><span>Rule value<small>#3B5BDB</small></span></div>
+        <div><i style="background:#16a34a"></i><span>Success<small>#16A34A</small></span></div>
+      </div>
+      <div class="typo rv">
+        <div><span style="font-size:36px;letter-spacing:-.03em">Geist Regular</span><small>Headlines · 36–76px</small></div>
+        <div><span style="font-size:17px">Geist for interface and body text</span><small>UI · 13.5–17px</small></div>
+        <div><span class="mono" style="font-size:14px">6:12 AM · $12,800 · 3:48</span><small>Geist Mono · times and figures</small></div>
+      </div>
+      <p class="note rv">Colour carries meaning, not decoration: orange means booked or needs action, blue marks values you can change, green confirms success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 RISKS -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>12</b>Risks</div>
+    <div class="body">
+      <h2 class="rv">What could go wrong, and how the design answers it.</h2>
+      <div class="grid g2 rv">
+        <div class="card"><h4>Callers feel tricked by AI</h4><p>The assistant says it's the company's virtual assistant if asked, and any caller can ask for a person.</p></div>
+        <div class="card"><h4>A wrong or double booking</h4><p>Owners can require review before confirming, and every booking has "Confirm with crew" and "Reschedule".</p></div>
+        <div class="card"><h4>An emergency gets queued</h4><p>Active leaks trigger safety steps and an instant page to the on-call lead, bypassing the normal flow.</p></div>
+        <div class="card"><h4>Recording and texting rules</h4><p>Call-recording notice in the greeting; rescue texts only to callers who called in, with an opt-out line. These need legal review per region before launch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 VALIDATION -->
+<section class="ch" id="validation">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>13</b>Validation</div>
+    <div class="body">
+      <h2 class="rv">How I would prove it works.</h2>
+      <p class="rv">Because this is a concept, I didn't invent results. Instead, here's the plan I'd run next, and the metrics that would tell us whether Ridgecall is working.</p>
+      <div class="ns rv"><span class="eyebrow">North-star metric</span><h3>Booked jobs from calls that would otherwise have been missed.</h3><p>It ties the product directly to the owner's revenue, and it's the number an owner would see in their own calendar.</p></div>
+      <table class="tbl mtbl rv">
+        <thead><tr><th>Metric</th><th>Why it matters</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>Answer rate</td><td>Share of calls answered within 3 rings. The core promise.</td><td><span class="tag">Health</span></td></tr>
+          <tr><td>Booking rate per call</td><td>Whether the conversation qualifies and books, not just answers.</td><td><span class="tag o">Value</span></td></tr>
+          <tr><td>Time to confirm</td><td>Minutes from booking to owner "Confirm with crew". Shows trust and fit with their day.</td><td><span class="tag b">Adoption</span></td></tr>
+          <tr><td>Rescue reply rate</td><td>Share of dropped callers who reply to the rescue text.</td><td><span class="tag o">Value</span></td></tr>
+          <tr><td>Handoff rate</td><td>Calls passed to a person. Too high means the script is weak; zero may mean callers can't escape.</td><td><span class="tag">Quality</span></td></tr>
+        </tbody>
+      </table>
+      <h3 class="rv" style="margin-top:18px">Research plan</h3>
+      <div class="grid g3 rv">
+        <div class="card"><span class="num">STEP 1</span><h4>Owner interviews</h4><p>6–8 roofing owners. Test the problem: how calls are missed today and what a missed job costs them.</p></div>
+        <div class="card"><span class="num">STEP 2</span><h4>Usability tests</h4><p>Tasks: confirm a booking from the text, turn on storm mode, change a script question. Target: done without help in under a minute.</p></div>
+        <div class="card"><span class="num">STEP 3</span><h4>Storm-season pilot</h4><p>2–3 companies forward after-hours calls only. Compare booked jobs with the same weeks last year.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 REFLECTION -->
+<section class="ch">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>14</b>Reflection</div>
+    <div class="body">
+      <h2 class="rv">What I learned.</h2>
+      <div class="grid g2 rv">
+        <div class="card"><h4>Narrow beats clever</h4><p>Limiting every call to three outcomes made both the AI's job and the interface simpler. Most of my early ideas got cut by that rule.</p></div>
+        <div class="card"><h4>Trust is the real feature</h4><p>The hardest design problem wasn't the conversation. It was making an owner comfortable handing over their phone line.</p></div>
+        <div class="card"><h4>Say what you don't know</h4><p>Marking assumptions clearly made the research plan obvious, and kept me from designing around invented numbers.</p></div>
+        <div class="card"><h4>Next</h4><p>Run the interviews, then test the SMS flow first. It's the riskiest and most-used part of the product.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="end rv">
+      <div><h2>Try Ridgecall yourself.</h2><p>The prototype is fully clickable: confirm bookings, move jobs, edit the call script, and turn storm mode on and off.</p></div>
+      <div class="row"><a class="btn k" href="../app/index.html">Open the prototype</a><a class="btn" href="../index.html">View the website</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer><span>Ridgecall · Product design case study</span><span>Self-initiated concept. Company names, calls and people are fictional sample content; research is desk research, not customer data.</span></footer></div>
+
+<script>
+{
+document.documentElement.classList.add("js");
+/* scale each live screen to its frame width */
+const shots=[...document.querySelectorAll(".shot")];
+const fit=()=>shots.forEach(s=>s.style.setProperty("--s",s.clientWidth/1440));
+fit();addEventListener("resize",fit);
+/* reveal on scroll */
+const els=[...document.querySelectorAll(".rv")];
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(el=>io.observe(el));
+}else els.forEach(el=>el.classList.add("in"));
+/* reading progress */
+const bar=document.getElementById("prog");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+}
+</script>
+</body>
+</html>

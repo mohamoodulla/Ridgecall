@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgecall App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, dense, modern B2B app in the Linear/Attio vein, per the user's Dribbble reference
+   IDEA a roofing office's dispatch desk rebuilt as a quiet workspace: rules as readable sentences, every call a row
+   PICTURE the app itself: grey rail, inset white canvas, storm-mode rule builder, dense call table with score bars
+   COLOUR neutral greys shared with the landing page, white canvas, near-black primary buttons, tile-orange #e0552f as accent, green for scores, blue tokens for rule values
+   TYPE Geist throughout (matches landing), Geist Mono for times and counts, 13.5px UI, 20px titles
+   LAYOUT laptop: 232px rail | inset canvas; under 900px rail becomes a scrolling top bar */
+:root{color-scheme:light dark;
+--rail:light-dark(#efefed,#121211);--canvas:light-dark(#ffffff,#1b1b1a);--sunk:light-dark(#f6f6f4,#222221);--hover:light-dark(#f2f2f0,#2a2a28);
+--ink:light-dark(#171717,#f2f2f0);--ink2:light-dark(#404040,#d4d4d2);--mute:light-dark(#6b6b68,#a3a3a0);--faint:light-dark(#a3a3a0,#6b6b68);
+--line:light-dark(#e2e2df,#323230);--line2:light-dark(#ececea,#2a2a28);--amber:light-dark(#f4a261,#f4a261);
+--acc:#e0552f;--acc2:#c9431f;--acc-soft:light-dark(#fdeee8,#3a1f17);--acc-ink:light-dark(#b8401c,#ff9a7a);
+--tok:light-dark(#3b5bdb,#8fa6ff);--tok-soft:light-dark(#eef1ff,#1f2547);
+--ok:light-dark(#16a34a,#4ade80);--ok-soft:light-dark(#e8f7ee,#14301f);--warn:light-dark(#d97706,#fbbf24);--warn-soft:light-dark(#fdf4e3,#33270f);
+--btn:light-dark(#171717,#f2f2f0);--btn-ink:light-dark(#ffffff,#171717);
+--sh:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
+.mono,.r,.stop .tm,.player small,.nb .c,.tab .n{font-family:"Geist Mono",ui-monospace,monospace}
+th.r{font-family:inherit}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--rail);color:var(--ink);font:13.5px/1.5 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+@media(min-width:900px){input,select,textarea{font-size:13.5px}}
+textarea{min-height:84px;resize:vertical;line-height:1.55}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+/* rail */
+.rail{padding:12px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 8px;font-weight:600;font-size:14px}
+.ws .mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#f27349,#c9431f);display:grid;place-items:center;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.ws .chev{color:var(--faint);margin-left:2px}
+.qa{display:flex;align-items:center;gap:8px;margin:8px 0 10px;padding:7px 10px;border-radius:8px;background:var(--canvas);box-shadow:var(--sh);color:var(--faint);font-size:13px}
+.qa kbd{margin-left:auto;font:500 11px "Geist Mono",monospace;color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.grp{font-size:11.5px;color:var(--faint);padding:12px 10px 4px;font-weight:500}
+.rail nav{display:flex;flex-direction:column;gap:1px}
+.nb{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:7px;color:var(--ink2);min-height:32px;width:100%;text-align:left;font-weight:500}
+.nb:hover{background:color-mix(in srgb,var(--canvas) 70%,transparent)}
+.nb.on{background:var(--canvas);color:var(--ink);box-shadow:var(--sh)}
+.nb .c{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.nb .red{margin-left:auto;font-size:11px;font-weight:600;color:#fff;background:var(--acc);border-radius:99px;padding:0 6px;line-height:17px}
+.rail .foot{margin-top:auto;display:grid;gap:8px}
+.credits{background:var(--canvas);box-shadow:var(--sh);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--mute)}
+.credits b{color:var(--ink);font-weight:600}
+.credits .row{display:flex;justify-content:space-between;gap:8px}
+.track{height:4px;border-radius:9px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.me{display:flex;align-items:center;gap:9px;padding:6px 8px;font-size:12.5px}
+.me small{display:block;color:var(--faint);font-size:11.5px}
+/* canvas */
+.canvas{margin:8px 8px 8px 0;background:var(--canvas);border-radius:14px;box-shadow:var(--sh),0 8px 24px -12px rgba(0,0,0,.12);min-height:calc(100vh - 16px);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);min-height:48px}
+.bar b{color:var(--ink);font-weight:500}
+.bar .sep{color:var(--faint)}
+.bar .right{margin-left:auto;display:flex;gap:4px}
+.ib{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line)}
+.ib:hover{background:var(--hover);color:var(--ink)}
+.view{display:none;padding:20px 24px 32px;gap:18px;align-content:start}
+.view.on{display:grid}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:22px;font-weight:500;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:8px;line-height:1.2}
+.sub{color:var(--mute);font-size:13px;margin-top:4px}
+.badge{font-size:11.5px;font-weight:500;border-radius:6px;padding:1px 7px;background:var(--tok-soft);color:var(--tok);white-space:nowrap;line-height:19px}
+.badge.live{background:var(--ok-soft);color:var(--ok)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-weight:500;font-size:13px;background:var(--canvas);box-shadow:var(--sh);white-space:nowrap;text-decoration:none;color:inherit}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--btn);color:var(--btn-ink);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.btn.p:hover{background:var(--btn);opacity:.88}
+.btn.s{height:28px;padding:0 9px;font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:default}
+@media(pointer:coarse){.btn{height:40px}.btn.s{height:36px}.nb{min-height:40px}}
+.box{border-radius:12px;box-shadow:var(--sh);background:var(--canvas)}
+.box>header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.box>header h2{font-size:13.5px;font-weight:600;margin:0}
+.box>header p{margin:0;font-size:12px;color:var(--mute)}
+.box>header .btns{margin-left:auto}
+.tile{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#5b7cfa,#3b5bdb);flex:none}
+.tile.o{background:linear-gradient(140deg,#f27349,#c9431f)}
+.pad{padding:14px;display:grid;gap:12px}
+/* rule builder */
+.rules{padding:10px 14px;display:grid;gap:6px}
+.rule{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}
+.rule .op{font-size:11px;font-weight:600;color:var(--mute);background:var(--sunk);border:1px solid var(--line);border-radius:6px;text-align:center;padding:3px 0}
+.rule .op.w{background:none;border-color:transparent;font-weight:500;font-size:12.5px}
+.rule .exp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--canvas);font-size:13px}
+.rule .exp b{font-weight:600}
+.rule .exp span{color:var(--mute)}
+.rule .exp em{font-style:normal;color:var(--tok);font-weight:500}
+.rfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line2);font-size:12px;color:var(--mute)}
+.pillok{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink2);font-weight:500}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.dot.off{background:var(--faint);box-shadow:none}
+.sw{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--acc)}
+.sw[aria-checked=true]::after{transform:translateX(14px)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:12px 16px;border-left:1px solid var(--line2)}
+.stat:first-child{border-left:0}
+.stat span{font-size:12px;color:var(--mute)}
+.stat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.stat small{font-size:12px;color:var(--mute)}
+.stat .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.delta{font-size:11.5px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:0 7px;line-height:19px;white-space:nowrap}
+.spark{display:block;width:100%;height:30px;margin-top:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.hours{padding:14px 16px 12px}
+.hbars{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);position:relative}
+.hbars .col2{flex:1;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;gap:2px;position:relative}
+.hbars .col2 i{display:block;border-radius:3px 3px 1px 1px}
+.hbars .col2 i.a{background:var(--acc)}
+.hbars .col2 i.b{background:color-mix(in srgb,var(--amber) 55%,var(--canvas))}
+.hbars .col2.off i.b{background:color-mix(in srgb,var(--faint) 35%,var(--canvas))}
+.hbars .col2:hover i{filter:brightness(1.08)}
+.hbars .peak{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:600;background:var(--ink);color:var(--canvas);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.hax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.insight{border-radius:12px;padding:18px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#f4a261 0%,transparent 55%),linear-gradient(150deg,#e0552f 0%,#9c3416 70%,#5b1e0c 100%);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;box-shadow:0 10px 30px -12px rgba(201,67,31,.55)}
+.insight::after{content:"";position:absolute;right:-30px;bottom:-40px;width:180px;height:180px;background:repeating-linear-gradient(-30deg,rgba(255,255,255,.09) 0 10px,transparent 10px 20px);border-radius:24px;transform:rotate(18deg)}
+.insight .k{font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 9px;align-self:flex-start;backdrop-filter:blur(4px)}
+.insight b{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.insight p{margin:0;font-size:13px;color:#ffe3d6;max-width:30ch;position:relative;z-index:1}
+.insight .btn{align-self:flex-start;background:#fff;color:#9c3416;box-shadow:none;margin-top:auto;position:relative;z-index:1}
+/* tabs */
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{padding:8px 0 9px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tab .n{font-size:11.5px;background:var(--sunk);border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--mute);font-variant-numeric:tabular-nums}
+/* inbox + detail */
+.work{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px;align-items:start}
+.list{list-style:none;margin:0;padding:6px;display:grid;gap:2px;max-height:600px;overflow:auto}
+.li{width:100%;text-align:left;border-radius:9px;padding:9px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.li:hover{background:var(--hover)}
+.li.on{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.li .av{grid-row:1/3}
+.li .n{font-weight:600;font-size:13px}
+.li .t{font-size:12px;color:var(--faint);white-space:nowrap;text-align:right}
+.li .w{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none;color:#fff}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;border-radius:6px;padding:0 7px;line-height:20px;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.booked{background:var(--acc-soft);color:var(--acc-ink)}
+.tag.callback{background:var(--tok-soft);color:var(--tok)}
+.tag.info{background:var(--sunk);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.good{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.new{font-size:11.5px;font-weight:500;color:var(--tok);background:var(--tok-soft);border-radius:6px;padding:0 7px;line-height:20px;white-space:nowrap}
+.detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.tx{padding:14px;border-right:1px solid var(--line2);display:grid;gap:8px;align-content:start;max-height:640px;overflow:auto}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);align-items:center}
+.meta b{color:var(--ink);font-size:13.5px}
+.player{display:flex;align-items:center;gap:10px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px}
+.play{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--canvas);display:grid;place-items:center;flex:none}
+.wave{flex:1;height:24px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:var(--faint);opacity:.5;border-radius:2px}
+.wave i.p{background:var(--acc);opacity:1}
+.player small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.msg{max-width:90%;padding:8px 11px;border-radius:10px;font-size:13px;line-height:1.5}
+.msg.ai{background:var(--sunk);border:1px solid var(--line2)}
+.msg.cx{background:var(--acc-soft);justify-self:end}
+.msg em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:1px}
+.job{padding:14px;display:grid;gap:14px;align-content:start}
+.job h3{font-size:16px;font-weight:600;margin:6px 0 0;letter-spacing:-.01em}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:13px}
+dt{color:var(--mute)}
+dd{margin:0;font-weight:500}
+.slot{border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.slot span{font-size:12px;color:var(--mute)}
+.slot b{display:block;font-size:14px;font-weight:600;white-space:nowrap}
+.done{color:var(--ok);font-weight:500;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.route{padding:12px 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px}
+.stop{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stop .tm{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--acc-soft);color:var(--acc-ink);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.stop p{margin:0;font-size:12.5px;color:var(--mute)}
+.stop b{font-weight:500;font-size:13px}
+.note{font-size:12px;color:var(--mute);font-weight:400}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sunk)}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[data-id]{cursor:pointer}
+tbody tr:hover{background:var(--sunk)}
+tbody tr.on{background:color-mix(in srgb,var(--acc-soft) 60%,transparent)}
+.who{display:flex;gap:10px;align-items:center}
+.who b{font-weight:500;display:block;white-space:nowrap}
+.who small{display:block;color:var(--mute);font-size:12px;white-space:nowrap}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score{display:flex;align-items:center;gap:8px}
+.segs{display:flex;gap:2px}
+.segs i{width:4px;height:14px;border-radius:1.5px;background:var(--line)}
+.segs.g i.f{background:var(--ok)}
+.segs.a i.f{background:var(--warn)}
+.segs.l i.f{background:var(--faint)}
+.score b{font-weight:600;font-variant-numeric:tabular-nums;width:2ch;text-align:right}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.search{display:flex;align-items:center;gap:8px;flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:0 10px;color:var(--faint)}
+.search input{border:0;box-shadow:none;padding:7px 0;background:none}
+.search input:focus-visible{outline:0}
+.search:focus-within{outline:2px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:1px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--sunk);border:1px solid var(--line2);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:240px}
+.col h3{font-size:12.5px;font-weight:600;margin:4px 6px 6px;display:flex;align-items:center;gap:7px}
+.col h3 .n{font-weight:500;color:var(--faint)}
+.col h3 .v{margin-left:auto;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.col h3 .d{width:8px;height:8px;border-radius:3px}
+.jc{background:var(--canvas);box-shadow:var(--sh);border-radius:9px;padding:10px 11px;display:grid;gap:6px}
+.jc .top{display:flex;align-items:center;gap:8px}
+.jc b{font-weight:500}
+.jc .v{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jc p{margin:0;font-size:12px;color:var(--mute)}
+.jc .row{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.empty{font-size:12px;color:var(--faint);padding:10px 6px}
+/* forms */
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label,.lbl{font-weight:500;font-size:13px}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qs li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.qs .exp{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.qs li.off .exp{color:var(--faint);text-decoration:line-through;background:var(--sunk)}
+.qs .btns{gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:32px;cursor:pointer;font-size:13px;font-weight:500}
+.chips label:has(input:checked){border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--acc-soft);color:var(--acc-ink)}
+.chips input{width:14px;height:14px;accent-color:var(--acc);margin:0;box-shadow:none}
+.preview{background:var(--sunk);border:1px solid var(--line);border-radius:12px;display:grid;position:sticky;top:16px}
+.preview header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.preview header b{font-size:13.5px;font-weight:600}
+.saved{color:var(--ok);font-size:12.5px;font-weight:500;min-height:18px}
+.radios{display:grid;gap:6px}
+.radios label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.radios label:has(input:checked){border-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc-soft) 50%,transparent)}
+.radios input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--acc);flex:none;box-shadow:none}
+.radios b{font-weight:500}
+.radios small{display:block;color:var(--mute);font-size:12px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.trow:last-child{border-bottom:0}
+.trow .who b{font-weight:500}
+.trow small{display:block;color:var(--mute);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,8px);background:#18181b;color:#fff;padding:8px 8px 8px 14px;border-radius:10px;font-size:13px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.18s;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast button{color:#fff;background:#2c2c31;border-radius:6px;padding:3px 9px;font-weight:500}
+@media(max-width:1150px){.detail{grid-template-columns:1fr}.tx{border-right:0;border-bottom:1px solid var(--line2);max-height:none}.two{grid-template-columns:1fr}.preview{position:static}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.rail{flex-direction:row;align-items:center;height:auto;padding:8px 10px;z-index:3;overflow-x:auto;background:var(--rail)}.qa,.grp,.rail .foot,.ws .chev{display:none}.ws{flex:none}.rail nav{flex-direction:row;flex:none}.nb{white-space:nowrap;flex:none;width:auto}.canvas{margin:0 6px 6px}.work,.duo{grid-template-columns:1fr}.list{max-height:330px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line2)}}
+@media(max-width:600px){.view{padding:16px 14px 28px}.grid2{grid-template-columns:1fr}.hide-s{display:none}.rule,.qs li{grid-template-columns:40px minmax(0,1fr)}.qs li .btns{grid-column:2}.bar .crumb2{display:none}}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="ws"><span class="mark"><svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 16 14 6l11 10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19" r="3" fill="#fff"/></svg></span>Ridgecall<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></svg></div>
+    <div class="qa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Quick actions<kbd>⌘K</kbd></div>
+    <nav aria-label="Main" id="nav">
+      <button class="nb" data-v="today"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>Today<span class="c" id="navToday"></span></button>
+      <button class="nb" data-v="calls"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Calls<span class="c">10</span></button>
+      <button class="nb" data-v="jobs"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg>Jobs<span class="c" id="navJobs"></span></button>
+      <div class="grp">Follow-up</div>
+      <button class="nb" data-v="rescue"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Missed-call rescue<span class="red" id="navRescue"></span></button>
+      <div class="grp">Workspace</div>
+      <button class="nb" data-v="script"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Call script</button>
+      <button class="nb" data-v="account"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Settings</button>
+    </nav>
+    <div class="foot">
+      <div class="credits"><div class="row"><span>Calls this month</span><b id="useN"></b></div><div class="track"><i id="useBar"></i></div>Crew plan · renews Jan 1</div>
+      <div class="me"><span class="av" style="background:#71717a">SH</span><div><b id="bizName" style="font-weight:500">Hartley Roofing Co.</b><small id="bizPhone"></small></div></div>
+    </div>
+  </aside>
+
+  <div class="canvas">
+    <div class="bar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="crumb2">Hartley Roofing</span><span class="sep crumb2">/</span><b id="crumb">Today</b>
+      <div class="right"><button class="ib" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button><button class="ib" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></button></div></div>
+
+    <!-- TODAY -->
+    <section class="view" id="v-today">
+      <div class="head">
+        <div><h1>Today <span class="badge live">Live</span></h1><div class="sub">Sunday, Dec 6 · answering 24/7 · sample workspace for a fictional roofer</div></div>
+        <div class="btns"><button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Export</button><button class="btn p" id="testCall"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Place a test call</button></div>
+      </div>
+
+      <section class="box" aria-label="Storm mode rules">
+        <header><span class="tile"><svg class="i" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15"/><path d="m12 13-2 4h4l-2 4"/></svg></span><div><h2>Storm mode</h2><p>Changes how Ridgecall handles calls when hail or high wind hits your area</p></div><div class="btns"><a class="btn" href="#script">Edit script</a><button class="sw" id="storm" role="switch" aria-checked="true" aria-label="Storm mode"></button></div></header>
+        <div class="rules" id="stormRules"></div>
+        <div class="rfoot"><span class="pillok"><span class="dot" id="stormDot"></span><span id="stormState">Auto-on</span></span><span id="stormNote">Turned on today 5:48 AM by a weather alert · 3 calls handled in storm mode</span></div>
+      </section>
+
+      <section class="box stats" id="kpis" aria-label="Today at a glance"></section>
+
+      <div class="duo">
+        <section class="box" aria-label="Calls by hour">
+          <header><div><h2>When homeowners call</h2><p>Last 7 days, by hour of day · 39% came outside office hours</p></div><div class="legend" style="margin-left:auto"><span><i style="background:var(--acc)"></i>Booked</span><span><i style="background:color-mix(in srgb,var(--amber) 55%,var(--canvas))"></i>Other calls</span></div></header>
+          <div class="hours"><div class="hbars" id="hbars"></div><div class="hax"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>
+        </section>
+        <aside class="insight">
+          <span class="k"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg>Ridgecall insight</span>
+          <b id="insN">3</b>
+          <p>jobs booked before 8 AM today, while your office was closed. Without Ridgecall they would have reached voicemail.</p>
+          <a class="btn" href="#calls" id="insBtn">Review these calls</a>
+        </aside>
+      </div>
+
+      <div>
+        <div class="tabs" id="filters"></div>
+        <div class="work" style="margin-top:14px">
+          <section class="box" aria-label="Call inbox"><ul class="list" id="list"></ul></section>
+          <section class="box detail" id="detail" aria-live="polite"></section>
+        </div>
+      </div>
+
+      <section class="box" aria-label="Tomorrow's inspections">
+        <header><span class="tile o"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11Z"/><circle cx="12" cy="10" r="2"/></svg></span><div><h2>Monday inspection route</h2><p id="routeN"></p></div></header>
+        <div class="route" id="route"></div>
+      </section>
+    </section>
+
+    <!-- CALLS -->
+    <section class="view" id="v-calls">
+      <div class="head"><div><h1>Call log <span class="badge">All lines</span></h1><div class="sub">Every call Ridgecall answered, scored by how likely it is to become a paid job</div></div><div class="btns"><button class="btn">Export CSV</button></div></div>
+      <div class="tabs" id="logTabs"></div>
+      <section class="box">
+        <div class="toolbar"><label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span style="position:absolute;left:-9999px">Search calls</span><input id="q" type="search" placeholder="Search name, address or need"></label><span class="note" id="logCount"></span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Caller</th><th class="hide-s">Need</th><th>Lead score ↓</th><th>Outcome</th><th class="r hide-s">Est. value</th><th class="r">Received</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table></div>
+      </section>
+      <section class="box detail" id="logDetail" aria-live="polite"></section>
+    </section>
+
+    <!-- JOBS -->
+    <section class="view" id="v-jobs">
+      <div class="head"><div><h1>Jobs pipeline</h1><div class="sub">Leads Ridgecall booked, from first call to signed job</div></div></div>
+      <section class="box stats" id="jobKpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"></section>
+      <div class="board" id="board"></div>
+      <p class="note">Move a job with the arrows. Changes are saved in this browser.</p>
+    </section>
+
+    <!-- RESCUE -->
+    <section class="view" id="v-rescue">
+      <div class="head"><div><h1>Missed-call rescue</h1><div class="sub">Callers who hung up early or dropped. Ridgecall texts them within a minute so the lead isn't lost.</div></div></div>
+      <div class="two">
+        <section class="box"><header><h2>Follow-ups</h2><p id="rescueN"></p></header><div class="scroll"><table>
+          <thead><tr><th>Caller</th><th>What happened</th><th>Status</th><th class="r">Action</th></tr></thead>
+          <tbody id="rescueBody"></tbody></table></div></section>
+        <section class="box"><header><span class="tile"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4Z"/></svg></span><div><h2>Rescue text</h2><p>Sent 60 seconds after a dropped call</p></div></header><div class="pad">
+          <div class="field"><label for="rText">Message</label><textarea id="rText"></textarea><span class="note"><span id="rLen"></span> characters · {name} becomes your company name</span></div>
+          <div class="field"><span class="lbl">Preview</span><div class="msg ai" id="rPrev" style="max-width:100%"></div></div>
+          <div class="saved" id="rSaved"></div>
+        </div></section>
+      </div>
+    </section>
+
+    <!-- SCRIPT -->
+    <section class="view" id="v-script">
+      <div class="head"><div><h1>Call script</h1><div class="sub">What Ridgecall says and asks. Edit it like you'd train a new receptionist.</div></div><div class="btns"><span class="saved" id="sSaved"></span><button class="btn p" id="sSave">Save script</button></div></div>
+      <div class="two">
+        <div class="stack">
+          <section class="box"><header><h2>Greeting</h2></header><div class="pad">
+            <div class="field"><label for="greet">First thing callers hear</label><textarea id="greet"></textarea></div>
+            <div class="field"><label for="after">After-hours line</label><textarea id="after" style="min-height:60px"></textarea></div>
+          </div></section>
+          <section class="box"><header><h2>Services you offer</h2><p>Anything unselected gets a polite no and a referral</p></header><div class="pad"><div class="chips" id="svc"></div></div></section>
+          <section class="box"><header><h2>Questions</h2><p>Asked in this order</p></header><div class="pad">
+            <ol class="qs" id="qs"></ol>
+            <div class="btns"><span style="position:absolute;left:-9999px"><label for="newQ">New question</label></span><input id="newQ" placeholder="Add a question, e.g. Is the home occupied?" style="flex:1 1 240px;width:auto"><button class="btn" id="addQ">Add question</button></div>
+          </div></section>
+          <section class="box"><header><h2>Rules</h2></header>
+            <div class="trow"><div>Emergencies page the on-call lead<small>Active leak, tree on roof, or water inside</small></div><button class="sw" role="switch" data-rule="page" aria-label="Page on emergencies"></button></div>
+            <div class="trow"><div>Give price ranges for small repairs<small>Replacements always go to inspection</small></div><button class="sw" role="switch" data-rule="prices" aria-label="Give price ranges"></button></div>
+            <div class="trow"><div>Send replacement leads to the owner<small>Booked as an owner callback, not an inspection</small></div><button class="sw" role="switch" data-rule="owner" aria-label="Owner handoff"></button></div>
+          </section>
+        </div>
+        <aside class="preview" aria-live="polite"><header><span class="tile o"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>Test call preview</b></header><div id="sPrev" class="pad" style="gap:8px"></div></aside>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-account">
+      <div class="head"><div><h1>Settings</h1><div class="sub">Business details, phone forwarding, calendars, alerts and plan</div></div><div class="btns"><span class="saved" id="aSaved"></span><button class="btn" id="reset">Reset sample data</button></div></div>
+      <div class="two">
+        <div class="stack">
+          <section class="box"><header><h2>Business</h2></header><div class="pad grid2">
+            <div class="field"><label for="aName">Company name</label><input id="aName" data-k="name"></div>
+            <div class="field"><label for="aPhone">Main phone line</label><input id="aPhone" data-k="phone"></div>
+            <div class="field"><label for="aArea">Service area</label><input id="aArea" data-k="area"></div>
+            <div class="field"><label for="aHours">Office hours</label><input id="aHours" data-k="hours"></div>
+          </div></section>
+          <section class="box"><header><h2>When Ridgecall answers</h2></header><div class="pad radios" id="fwd"></div></section>
+          <section class="box"><header><h2>On-call rotation</h2><p>Gets emergency pages</p></header><div id="team"></div></section>
+        </div>
+        <div class="stack">
+          <section class="box"><header><h2>Connections</h2></header><div id="conn"></div></section>
+          <section class="box"><header><h2>Alerts</h2></header><div id="alerts"></div></section>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const calls=[
+ {id:1,day:"Today",name:"Dana Whitlock",phone:"(555) 013-7781",time:"6:12 AM",len:"3:48",after:true,status:"booked",score:92,what:"Hail damage, wants inspection before filing claim",
+  job:{type:"Storm inspection",addr:"1408 Larkspur Ct",roof:"Asphalt shingle, ~14 yrs",ins:"Yes, not filed yet",photos:"4 received by text",value:12800,slot:"Mon 8:00 AM"},
+  tx:[["ai","Thanks for calling Hartley Roofing, this is the after-hours line. Are you calling about damage from last night's hail?"],["cx","Yeah, there are dents all over the gutters and a few shingles in the yard."],["ai","Sorry to hear that. Is anyone at risk of water getting inside right now?"],["cx","No leaks yet."],["ai","Good. Have you started an insurance claim?"],["cx","Not yet, I wanted someone to look first."],["ai","That's a smart order. I can book a free inspection Monday at 8:00 AM, and I'll text you a link to send photos so the crew comes prepared. Does that work?"],["cx","Perfect."]]},
+ {id:2,day:"Today",name:"Marcus Bell",phone:"(555) 018-2204",time:"7:40 AM",len:"2:15",after:true,status:"booked",score:88,what:"Active leak over kitchen, needs tarp today",
+  job:{type:"Emergency tarp",addr:"77 Orchard Row",roof:"Asphalt shingle",ins:"Unsure",photos:"Requested",value:650,slot:"Today 10:30 AM"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","Water is dripping through my kitchen ceiling."],["ai","Let's get that covered fast. Put a bucket under it and keep power off to that light fixture. I've flagged this as an emergency and the on-call crew can tarp it today at 10:30. I'm texting their arrival window now."]]},
+ {id:3,day:"Today",name:"Priya Raman",phone:"(555) 011-9032",time:"8:05 AM",len:"4:02",after:false,status:"callback",score:81,what:"Full replacement quote, comparing three roofers",
+  job:{type:"Replacement estimate",addr:"2210 Bluff Rd",roof:"Cedar shake, ~25 yrs",ins:"No",photos:"Not needed",value:24500,slot:"Owner to call back 1 PM"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","I'm getting quotes for a full replacement. Do you do cedar to metal?"],["ai","We do. Because that's a bigger decision I'd like the owner, Sam, to call you personally today. Is 1 PM good?"],["cx","Any time after noon."]]},
+ {id:4,day:"Today",name:"Unknown caller",phone:"(555) 017-4410",time:"8:31 AM",len:"0:40",after:false,status:"info",score:12,what:"Asked about gutter cleaning, sent referral text",
+  job:{type:"Not a fit",addr:"—",roof:"—",ins:"—",photos:"—",value:0,slot:"No booking"},
+  tx:[["cx","Do you guys clean gutters?"],["ai","We don't offer cleaning on its own, but I can text you a local company we trust. Would that help?"],["cx","Sure, thanks."]]},
+ {id:5,day:"Today",name:"Theo Castillo",phone:"(555) 012-6655",time:"9:14 AM",len:"3:10",after:false,status:"booked",score:90,what:"Granules in downspout after storm, adjuster coming Wed",
+  job:{type:"Storm inspection",addr:"9 Sumac Lane",roof:"Architectural shingle, ~9 yrs",ins:"Yes, claim filed",photos:"6 received",value:15200,slot:"Mon 8:45 AM"},
+  tx:[["ai","Hartley Roofing, are you calling about the hail?"],["cx","Yes. My adjuster comes Wednesday and I want a roofer there too."],["ai","We can meet the adjuster. First I'll book an inspection Monday at 8:45 so we have our own report ready. What time is the adjuster visit?"],["cx","Wednesday at 2."],["ai","Noted. I've put a tentative hold for Wednesday at 2 for the crew lead."]]},
+ {id:6,day:"Today",name:"Grace Okafor",phone:"(555) 019-3318",time:"10:02 AM",len:"2:44",after:false,status:"booked",score:74,what:"Skylight flashing leak, small repair",
+  job:{type:"Repair",addr:"312 Kestrel Ave",roof:"Metal standing seam",ins:"No",photos:"2 received",value:900,slot:"Mon 11:00 AM"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","My skylight drips when it rains hard."],["ai","That's usually the flashing and is often a single-visit repair. I have Monday at 11:00. I'll text you a confirmation."]]},
+ {id:7,day:"Sat Dec 5",name:"Luis Fernandez",phone:"(555) 014-8870",time:"4:20 PM",len:"2:58",after:true,status:"booked",score:70,what:"Missing ridge cap after wind",
+  job:{type:"Repair",addr:"58 Alder St",roof:"Asphalt shingle, ~11 yrs",ins:"No",photos:"3 received",value:1400,slot:"Tue 9:00 AM"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","Some of the ridge cap blew off yesterday."],["ai","I can get someone out Tuesday at 9 to replace it before the next rain. I'll text you to send a photo."]]},
+ {id:8,day:"Sat Dec 5",name:"Helen Wu",phone:"(555) 016-2291",time:"11:05 AM",len:"3:30",after:true,status:"booked",score:84,what:"Roof age 22 yrs, wants replacement estimate",
+  job:{type:"Replacement estimate",addr:"140 Pine Hollow",roof:"3-tab shingle, ~22 yrs",ins:"No",photos:"Not needed",value:18900,slot:"Estimate sent Fri"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","My roof is 22 years old and I think it's time."],["ai","I'll set up an estimate visit. The crew lead will measure and send a written quote within two days."]]},
+ {id:9,day:"Fri Dec 4",name:"Omar Haddad",phone:"(555) 010-5527",time:"2:47 PM",len:"1:55",after:false,status:"callback",score:86,what:"Commercial flat roof, wants owner",
+  job:{type:"Commercial lead",addr:"Haddad Auto, 900 Mill Rd",roof:"Flat TPO, ~15 yrs",ins:"No",photos:"Requested",value:31000,slot:"Owner called back Fri"},
+  tx:[["cx","I have a flat roof on my shop that's ponding water."],["ai","Commercial roofs go straight to our owner. I've asked Sam to call you back this afternoon."]]},
+ {id:10,day:"Fri Dec 4",name:"Beth Sorensen",phone:"(555) 015-7703",time:"9:30 AM",len:"2:20",after:false,status:"booked",score:68,what:"Gutter guard install with roof repair",
+  job:{type:"Repair",addr:"6 Clover Ct",roof:"Asphalt shingle, ~6 yrs",ins:"No",photos:"2 received",value:2100,slot:"Done Sat"},
+  tx:[["ai","Hartley Roofing, how can I help?"],["cx","Two shingles came loose and I'd like gutter guards too."],["ai","We can do both in one visit. I have Saturday morning available."]]}
+];
+const stages=[["New lead","#a1a1aa"],["Inspection booked","#e0552f"],["Estimate sent","#3b5bdb"],["Won","#16a34a"],["Lost","#71717a"]];
+const D={
+  jobs:[{id:3,s:0},{id:9,s:0},{id:1,s:1},{id:5,s:1},{id:6,s:1},{id:2,s:1},{id:7,s:1},{id:8,s:2},{id:10,s:3}],
+  rescue:[
+    {id:"r1",who:"(555) 019-4471",what:"Hung up during greeting at 7:02 AM",status:"Text sent"},
+    {id:"r2",who:"Carla Nunez",what:"Call dropped mid-booking at 8:48 AM, address captured",status:"Replied"},
+    {id:"r3",who:"(555) 016-8820",what:"Hung up after 12 seconds at 9:55 AM",status:"Text sent"},
+    {id:"r4",who:"Ray Tillman",what:"Call dropped Sat 3:10 PM, asked about hail",status:"Booked"}],
+  rText:"Hi, this is {name}. Sorry we got cut off! Reply with your address and what's going on with your roof, or tap to book an inspection: hartley.example/book",
+  greet:"Thanks for calling Hartley Roofing. I'm the virtual assistant and I can book an inspection or get you to the right person. What's going on with your roof?",
+  after:"Our office is closed, but I can still book you in or page our on-call crew for leaks.",
+  svc:{"Storm inspection":true,"Leak repair":true,"Full replacement":true,"Emergency tarp":true,"Skylights":true,"Gutters with roof work":true,"Gutter cleaning only":false,"Solar install":false},
+  qs:[["Is water coming inside right now?",true],["What's the property address?",true],["Is this about storm or hail damage?",true],["Have you started an insurance claim?",true],["Roughly how old is the roof?",true],["Can you text us a few photos?",true],["How did you hear about us?",false]],
+  rules:{page:true,prices:false,owner:true},
+  cfg:{name:"Hartley Roofing Co.",phone:"(555) 014-2290",area:"Within 35 miles of Cedar Falls",hours:"Mon–Fri 7 AM–5 PM",fwd:"busy",conn:{"Google Calendar":true,"Outlook Calendar":false,"Your CRM (via Zapier)":true,"Text messages":true},alerts:{"Text me after every booking":true,"Daily summary email at 6 PM":true,"Page me for emergencies":true},oncall:0},
+  confirmed:[]
+};
+const KEY="ridgecall-demo-v2";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.jobs)S=JSON.parse(JSON.stringify(D));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const team=[["Sam Hartley","Owner"],["Jess Moreno","Crew lead"],["Andre Lyle","Crew lead"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("en-US");
+const byId=id=>calls.find(c=>c.id===id);
+const label={booked:"Booked",callback:"Call back",info:"Handled"};
+const hues=["#e0552f","#3b5bdb","#16a34a","#9333ea","#0891b2","#d97706","#db2777"];
+const av=n=>{if(n==="Unknown caller")return `<span class="av" style="background:var(--sunk);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)">?</span>`;let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const i=n.split(" ").map(w=>w[0]).join("").slice(0,2);return `<span class="av" style="background:${hues[h%hues.length]}">${esc(i)}</span>`};
+const score=s=>{const f=Math.round(s/10),k=s>=80?"g":s>=60?"a":"l";return `<span class="score"><span class="segs ${k}">${Array.from({length:10},(_,i)=>`<i class="${i<f?"f":""}"></i>`).join("")}</span><b>${s}</b></span>`};
+let f="All",sel=1,logSel=null,logF="All",storm=true,lastUndo=null,tt;
+
+function toast(t,undo){$("toastT").textContent=t;lastUndo=undo||null;$("undo").style.display=undo?"":"none";$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),4000)}
+$("undo").addEventListener("click",()=>{if(lastUndo){lastUndo();lastUndo=null;$("toast").classList.remove("on")}});
+function flash(id){$(id).textContent="Saved";$(id).style.color="";clearTimeout(flash[id]);flash[id]=setTimeout(()=>$(id).textContent="",1600)}
+$("testCall").addEventListener("click",()=>toast("Calling your phone from Ridgecall… (demo)"));
+
+/* shared call detail */
+function renderDetail(el,c){
+  if(!c){el.innerHTML=`<div class="pad"><p class="note">Select a call to read its transcript and job details.</p></div>`;return}
+  const j=c.job,ok=S.confirmed.includes(c.id);
+  const bars=Array.from({length:56},(_,i)=>`<i class="${i<18?"p":""}" style="height:${18+Math.abs(Math.sin(i*1.7+c.id))*82}%"></i>`).join("");
+  el.innerHTML=`<div class="tx"><div class="meta"><b>${esc(c.name)}</b><span>${esc(c.phone)}</span><span>${esc(c.day)} · ${c.time}</span></div>
+  <div class="player"><span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4Z" fill="currentColor"/></svg></span><span class="wave" aria-hidden="true">${bars}</span><small>${c.len}</small></div>
+  ${c.tx.map(([w,t])=>`<div class="msg ${w}"><em>${w==="ai"?"Ridgecall":"Caller"}</em>${esc(t)}</div>`).join("")}</div>
+  <div class="job"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="tag ${c.status}">${label[c.status]}</span>${score(c.score)}</div><h3>${esc(j.type)}</h3>
+  <dl><dt>Address</dt><dd>${esc(j.addr)}</dd><dt>Roof</dt><dd>${esc(j.roof)}</dd><dt>Insurance</dt><dd>${esc(j.ins)}</dd><dt>Photos</dt><dd>${esc(j.photos)}</dd><dt>Est. value</dt><dd>${j.value?money(j.value):"—"}</dd></dl>
+  <div class="slot"><div><span>${c.status==="booked"?"On the calendar":"Next step"}</span><b>${esc(j.slot)}</b></div>${c.status==="booked"?'<span>Confirmation texted</span>':""}</div>
+  <div class="btns">${c.status==="info"?'<span class="note">No action needed.</span>':ok?'<span class="done"><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Done</span>':`<button class="btn p" data-ok="${c.id}">${c.status==="booked"?"Confirm with crew":"Mark called back"}</button><button class="btn" data-edit>Reschedule</button>`}</div></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ok]");
+  if(b){const id=+b.dataset.ok;S.confirmed.push(id);save();refreshDetails();toast("Marked done",()=>{S.confirmed=S.confirmed.filter(x=>x!==id);save();refreshDetails()})}
+  const ed=e.target.closest("[data-edit]");
+  if(ed){ed.textContent="Opens your calendar";ed.disabled=true}
+});
+function refreshDetails(){renderDetail($("detail"),byId(sel));renderDetail($("logDetail"),logSel?byId(logSel):null)}
+
+/* TODAY */
+const today=()=>calls.filter(c=>c.day==="Today");
+const match=(c,x)=>x==="All"||(x==="Booked"&&c.status==="booked")||(x==="Call back"&&c.status==="callback")||(x==="After hours"&&c.after)||(x==="Handled"&&c.status==="info");
+const tabs=(arr,cur,src,attr)=>arr.map(x=>`<button class="tab ${x===cur?"on":""}" ${attr}="${x}">${x}<span class="n">${src.filter(c=>match(c,x)).length}</span></button>`).join("");
+function renderStorm(){
+  const r=storm?[["Where","Hail or wind alert","within","20 miles of your service area"],["AND","Ask first","about","insurance claim status"],["AND","Request","damage photos","by text during the call"],["AND","Space inspections","every","15 minutes, in route order"]]:[["Where","Storm mode","is","off"],["AND","Calls follow","your","normal call script"]];
+  $("stormRules").innerHTML=r.map(([o,a,b,c])=>`<div class="rule"><span class="op ${o==="Where"?"w":""}">${o}</span><div class="exp"><b>${a}</b><span>${b}</span><em>${c}</em></div></div>`).join("");
+  $("stormDot").className="dot"+(storm?"":" off");$("stormState").textContent=storm?"Auto-on":"Off";
+  $("stormNote").textContent=storm?"Turned on today 5:48 AM by a weather alert · 3 calls handled in storm mode":"Turns on automatically with the next hail or wind alert";
+}
+function renderToday(){
+  const t=today(),b=t.filter(c=>c.status==="booked");
+  const k=[["Calls answered",t.length,"100% picked up","+2",[3,4,2,5,4,4,6]],["Jobs booked",b.length,"no staff on the phone","+1",[1,2,1,3,2,3,4]],["After hours",t.filter(c=>c.after).length,"would have hit voicemail","+1",[1,0,2,1,1,1,2]],["Booked pipeline",money(b.reduce((s,c)=>s+c.job.value,0)),"estimated job value","+38%",[9,14,8,18,12,21,29.5]]];
+  const spark=d=>{const mx=Math.max(...d),W=120,H=30,pts=d.map((v,i)=>[i/(d.length-1)*W,H-3-(v/mx)*(H-6)]);const line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0552f" stop-opacity=".28"/><stop offset="1" stop-color="#e0552f" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${line} ${W},${H}" fill="url(#sg)"/><polyline points="${line}" fill="none" stroke="#e0552f" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+  $("kpis").innerHTML=k.map(([a,v,s,d,arr])=>`<div class="stat"><div class="top2"><span>${a}</span><span class="delta" title="vs last Sunday">↑ ${d}</span></div><b>${esc(v)}</b>${spark(arr)}<small>${s}</small></div>`).join("");
+  const hb=[1,0,1,0,1,3,6,8,7,6,5,5,4,5,6,5,6,7,5,4,3,2,2,1],hk=[0,0,0,0,1,2,3,4,3,2,2,2,1,2,2,2,2,3,2,1,1,1,1,0];
+  const mx=Math.max(...hb),pi=hb.indexOf(mx);
+  $("hbars").innerHTML=hb.map((v,h)=>`<div class="col2 ${h<7||h>16?"off":""}" title="${(h%12)||12} ${h<12?"AM":"PM"}: ${v} calls, ${hk[h]} booked">${h===pi?`<span class="peak">Peak ${v}</span>`:""}<i class="a" style="height:${hk[h]/mx*88}%"></i><i class="b" style="height:${(v-hk[h])/mx*88}%"></i></div>`).join("");
+  $("insN").textContent=t.filter(c=>c.after&&c.status==="booked").length;
+  $("filters").innerHTML=tabs(["All","Booked","Call back","After hours"],f,t,"data-f");
+  const v=t.filter(c=>match(c,f));
+  $("list").innerHTML=v.map(c=>`<li><button class="li ${c.id===sel?"on":""}" data-id="${c.id}">${av(c.name)}<span class="n">${esc(c.name)}</span><span class="t">${c.time}</span><span class="w">${esc(c.what)}</span><span class="tag ${c.status}">${label[c.status]}</span></button></li>`).join("")||`<li class="note" style="padding:14px">No calls match this filter.</li>`;
+  renderDetail($("detail"),byId(sel));
+  const r=t.filter(c=>c.status==="booked"&&c.job.slot.startsWith("Mon")).sort((a,b)=>a.job.slot.localeCompare(b.job.slot,undefined,{numeric:true}));
+  $("routeN").textContent=r.length+" stops · "+(storm?"15-minute storm spacing":"30-minute spacing");
+  $("route").innerHTML=r.map(c=>`<div class="stop"><span class="tm">${c.job.slot.replace("Mon ","")}</span><div><b>${esc(c.job.type)}</b><p>${esc(c.job.addr)} · ${esc(c.name)}</p></div></div>`).join("");
+  $("navToday").textContent=t.length;
+  renderStorm();
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){f=b.dataset.f;renderToday()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){sel=+b.dataset.id;renderToday()}});
+$("storm").addEventListener("click",e=>{storm=!storm;e.currentTarget.setAttribute("aria-checked",storm);renderToday()});
+
+/* CALLS */
+function renderLog(){
+  const q=$("q").value.trim().toLowerCase();
+  const base=calls.filter(c=>!q||(c.name+" "+c.what+" "+c.job.addr+" "+c.phone).toLowerCase().includes(q));
+  $("logTabs").innerHTML=tabs(["All","Booked","Call back","Handled"],logF,base,"data-lf");
+  const v=base.filter(c=>match(c,logF)).sort((a,b)=>b.score-a.score);
+  $("logCount").textContent=v.length+" calls";
+  $("logBody").innerHTML=v.map(c=>`<tr data-id="${c.id}" class="${c.id===logSel?"on":""}" tabindex="0"><td><div class="who">${av(c.name)}<div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div></div></td><td class="hide-s"><b style="font-weight:500">${esc(c.job.type)}</b><br><span class="note">${esc(c.job.addr)}</span></td><td>${score(c.score)}</td><td><span class="tag ${c.status}">${label[c.status]}</span></td><td class="r hide-s">${c.job.value?money(c.job.value):"—"}</td><td class="r">${c.day==="Today"?'<span class="new">New today</span>':esc(c.day.replace(/^\w+ /,""))}</td></tr>`).join("")||`<tr><td colspan="6" class="note">No calls match. Try a different search.</td></tr>`;
+  renderDetail($("logDetail"),logSel?byId(logSel):null);
+}
+$("q").addEventListener("input",renderLog);
+$("logTabs").addEventListener("click",e=>{const b=e.target.closest("[data-lf]");if(b){logF=b.dataset.lf;renderLog()}});
+const pickRow=e=>{const r=e.target.closest("tr[data-id]");if(r){logSel=+r.dataset.id;renderLog();$("logDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}};
+$("logBody").addEventListener("click",pickRow);
+$("logBody").addEventListener("keydown",e=>{if(e.key==="Enter")pickRow(e)});
+
+/* JOBS */
+function renderJobs(){
+  const val=s=>S.jobs.filter(j=>j.s===s).reduce((a,j)=>a+byId(j.id).job.value,0);
+  const open=val(0)+val(1)+val(2),won=val(3),lost=val(4);
+  const k=[["Open pipeline",money(open),S.jobs.filter(j=>j.s<3).length+" open jobs"],["Won",money(won),S.jobs.filter(j=>j.s===3).length+" signed"],["Win rate",(won+lost?Math.round(won/(won+lost)*100):0)+"%","by value, won vs lost"]];
+  $("jobKpis").innerHTML=k.map(([a,v,s])=>`<div class="stat"><span>${a}</span><b>${v}</b><small style="color:var(--mute)">${s}</small></div>`).join("");
+  $("navJobs").textContent=S.jobs.filter(j=>j.s<3).length;
+  $("board").innerHTML=stages.map(([st,col],i)=>{const js=S.jobs.filter(j=>j.s===i);return `<div class="col"><h3><span class="d" style="background:${col}"></span>${st}<span class="n">${js.length}</span><span class="v">${money(val(i))}</span></h3>${js.map(j=>{const c=byId(j.id);return `<div class="jc"><div class="top">${av(c.name)}<b>${esc(c.name)}</b><span class="v">${money(c.job.value)}</span></div><p>${esc(c.job.type)} · ${esc(c.job.addr)}</p><div class="row">${score(c.score)}<span class="btns" style="gap:4px"><button class="btn s" data-mv="${j.id}" data-d="-1" ${i===0?"disabled":""} aria-label="Move ${esc(c.name)} back">←</button><button class="btn s" data-mv="${j.id}" data-d="1" ${i===4?"disabled":""} aria-label="Move ${esc(c.name)} forward">→</button></span></div></div>`}).join("")||'<p class="empty">Nothing here yet.</p>'}</div>`}).join("");
+}
+$("board").addEventListener("click",e=>{const b=e.target.closest("[data-mv]");if(!b||b.disabled)return;const j=S.jobs.find(x=>x.id===+b.dataset.mv),from=j.s;j.s=Math.max(0,Math.min(4,j.s+ +b.dataset.d));save();renderJobs();toast(byId(j.id).name+" moved to "+stages[j.s][0],()=>{j.s=from;save();renderJobs()})});
+
+/* RESCUE */
+const rTag={"Text sent":"warn","Replied":"callback","Booked":"good","Called back":"info"};
+function renderRescue(){
+  const open=S.rescue.filter(r=>r.status==="Text sent"||r.status==="Replied").length;
+  $("navRescue").textContent=open||"";$("navRescue").style.display=open?"":"none";$("rescueN").textContent=open+" need attention";
+  $("rescueBody").innerHTML=S.rescue.map(r=>`<tr><td><div class="who">${av(r.who.startsWith("(")?"Unknown caller":r.who)}<b>${esc(r.who)}</b></div></td><td>${esc(r.what)}</td><td><span class="tag ${rTag[r.status]}">${esc(r.status)}</span></td><td class="r">${r.status==="Booked"||r.status==="Called back"?'<span class="note">Done</span>':`<button class="btn s" data-rs="${r.id}">Mark called back</button>`}</td></tr>`).join("");
+  $("rPrev").textContent=S.rText.replaceAll("{name}",S.cfg.name);$("rLen").textContent=S.rText.length;
+}
+$("rescueBody").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b)return;const r=S.rescue.find(x=>x.id===b.dataset.rs),prev=r.status;r.status="Called back";save();renderRescue();toast("Marked called back",()=>{r.status=prev;save();renderRescue()})});
+$("rText").addEventListener("input",e=>{S.rText=e.target.value;save();renderRescue();flash("rSaved")});
+
+/* SCRIPT */
+let draft;
+function renderScript(){
+  $("svc").innerHTML=Object.entries(draft.svc).map(([k,v],i)=>`<label><input type="checkbox" id="svc${i}" data-svc="${esc(k)}" ${v?"checked":""}>${esc(k)}</label>`).join("");
+  $("qs").innerHTML=draft.qs.map(([q,on],i)=>`<li class="${on?"":"off"}"><span class="rule" style="display:contents"><span class="op ${i===0?"w":""}" style="font-size:11px;font-weight:600;color:var(--mute);background:${i===0?"none":"var(--sunk)"};border:1px solid ${i===0?"transparent":"var(--line)"};border-radius:6px;text-align:center;padding:3px 0">${i===0?"First":"Then"}</span></span><span class="exp">${esc(q)}</span><span class="btns"><button class="btn s" data-q="up" data-i="${i}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button class="btn s" data-q="down" data-i="${i}" ${i===draft.qs.length-1?"disabled":""} aria-label="Move down">↓</button><button class="btn s" data-q="tog" data-i="${i}">${on?"Skip":"Ask"}</button><button class="btn s" data-q="del" data-i="${i}" aria-label="Delete question">✕</button></span></li>`).join("");
+  document.querySelectorAll("[data-rule]").forEach(b=>b.setAttribute("aria-checked",!!draft.rules[b.dataset.rule]));
+  preview();
+}
+function preview(){
+  const qs=draft.qs.filter(q=>q[1]).slice(0,3),no=Object.entries(draft.svc).filter(([,v])=>!v).map(([k])=>k.toLowerCase());
+  const lines=[["ai",draft.greet],["cx","Hi, I think the hail damaged my roof last night."],...qs.map(q=>["ai",q[0]]),["cx","Also, do you do "+(no[0]||"gutter cleaning")+"?"],["ai",no.length?"We don't offer that, but I can text you a company we trust.":"Yes, we can add that to your visit."]];
+  if(draft.rules.page)lines.push(["ai","If water is coming in, I'll page our on-call crew right now."]);
+  $("sPrev").innerHTML=lines.map(([w,t])=>`<div class="msg ${w}" style="${w==="ai"?"background:var(--canvas)":""}"><em>${w==="ai"?"Ridgecall":"Caller"}</em>${esc(t)}</div>`).join("");
+}
+function dirty(){$("sSaved").textContent="Unsaved changes";$("sSaved").style.color="var(--mute)";preview()}
+$("greet").addEventListener("input",e=>{draft.greet=e.target.value;dirty()});
+$("after").addEventListener("input",e=>{draft.after=e.target.value;dirty()});
+$("svc").addEventListener("change",e=>{draft.svc[e.target.dataset.svc]=e.target.checked;dirty()});
+$("qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b||b.disabled)return;const i=+b.dataset.i,a=draft.qs;
+  if(b.dataset.q==="up")[a[i-1],a[i]]=[a[i],a[i-1]];if(b.dataset.q==="down")[a[i+1],a[i]]=[a[i],a[i+1]];if(b.dataset.q==="tog")a[i][1]=!a[i][1];if(b.dataset.q==="del")a.splice(i,1);renderScript();dirty()});
+function addQ(){const v=$("newQ").value.trim();if(!v)return;draft.qs.push([v,true]);$("newQ").value="";renderScript();dirty()}
+$("addQ").addEventListener("click",addQ);$("newQ").addEventListener("keydown",e=>{if(e.key==="Enter")addQ()});
+document.querySelectorAll("[data-rule]").forEach(b=>b.addEventListener("click",()=>{draft.rules[b.dataset.rule]=!draft.rules[b.dataset.rule];b.setAttribute("aria-checked",draft.rules[b.dataset.rule]);dirty()}));
+$("sSave").addEventListener("click",()=>{Object.assign(S,JSON.parse(JSON.stringify({greet:draft.greet,after:draft.after,svc:draft.svc,qs:draft.qs,rules:draft.rules})));save();flash("sSaved")});
+function loadDraft(){draft=JSON.parse(JSON.stringify({greet:S.greet,after:S.after,svc:S.svc,qs:S.qs,rules:S.rules}));$("greet").value=draft.greet;$("after").value=draft.after;$("sSaved").textContent="";renderScript()}
+
+/* SETTINGS */
+const fwdOpts=[["always","Always","Every call goes to Ridgecall first"],["busy","When you don't pick up","Your phone rings 4 times, then Ridgecall answers"],["after","After hours only","Outside your office hours and on weekends"]];
+function renderAccount(){
+  document.querySelectorAll("[data-k]").forEach(i=>i.value=S.cfg[i.dataset.k]);
+  $("fwd").innerHTML=fwdOpts.map(([v,t,s])=>`<label><input type="radio" name="fwd" value="${v}" ${S.cfg.fwd===v?"checked":""}><span><b>${t}</b><small>${s}</small></span></label>`).join("");
+  const tog=(o,g)=>Object.entries(o).map(([k,v])=>`<div class="trow"><div>${esc(k)}${g==="conn"?`<small>${v?"Connected":"Not connected"}</small>`:""}</div><button class="sw" role="switch" aria-checked="${v}" data-g="${g}" data-n="${esc(k)}" aria-label="${esc(k)}"></button></div>`).join("");
+  $("conn").innerHTML=tog(S.cfg.conn,"conn");$("alerts").innerHTML=tog(S.cfg.alerts,"alerts");
+  $("team").innerHTML=team.map(([n,r],i)=>`<div class="trow"><div class="who">${av(n)}<div><b>${n}</b><small>${r}</small></div></div>${i===S.cfg.oncall?'<span class="tag good">On call this week</span>':`<button class="btn s" data-oc="${i}">Put on call</button>`}</div>`).join("");
+  const used=212;$("useN").textContent=used+" / 400";$("useBar").style.width=(used/400*100)+"%";
+  $("bizName").textContent=S.cfg.name;$("bizPhone").textContent=S.cfg.phone;
+}
+document.querySelectorAll("[data-k]").forEach(i=>i.addEventListener("input",()=>{S.cfg[i.dataset.k]=i.value;save();$("bizName").textContent=S.cfg.name;$("bizPhone").textContent=S.cfg.phone;flash("aSaved")}));
+$("fwd").addEventListener("change",e=>{S.cfg.fwd=e.target.value;save();flash("aSaved")});
+$("v-account").addEventListener("click",e=>{
+  const b=e.target.closest("[data-g]");if(b){const o=S.cfg[b.dataset.g];o[b.dataset.n]=!o[b.dataset.n];save();renderAccount();flash("aSaved")}
+  const oc=e.target.closest("[data-oc]");if(oc){S.cfg.oncall=+oc.dataset.oc;save();renderAccount();flash("aSaved")}
+});
+$("reset").addEventListener("click",()=>{const old=JSON.stringify(S);S=JSON.parse(JSON.stringify(D));save();renderAll();toast("Sample data restored",()=>{S=JSON.parse(old);save();renderAll()})});
+
+/* ROUTER */
+const views={today:"Today",calls:"Calls",jobs:"Jobs",rescue:"Missed-call rescue",script:"Call script",account:"Settings"};
+function show(v){
+  if(!views[v])v="today";
+  Object.keys(views).forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("#nav [data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.toggleAttribute("aria-current",b.dataset.v===v)});
+  $("crumb").textContent=views[v];
+  if(v==="script")loadDraft();
+  window.scrollTo(0,0);
+}
+const go=()=>show(location.hash.slice(1));
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;show(b.dataset.v);try{history.replaceState(null,"","#"+b.dataset.v)}catch(err){}});
+document.querySelector('a[href="#script"]').addEventListener("click",e=>{e.preventDefault();show("script");try{history.replaceState(null,"","#script")}catch(err){}});
+window.addEventListener("hashchange",go);
+function renderAll(){renderToday();renderLog();renderJobs();renderRescue();$("rText").value=S.rText;loadDraft();renderAccount()}
+renderAll();go();
+}
+</script>
+</body>
+</html>
