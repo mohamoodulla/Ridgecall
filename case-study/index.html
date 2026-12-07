@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ridgecall case study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE a product designer explaining their thinking to a hiring manager: plain, honest, decision-first
    IDEA a long-form project page in the Behance case-study arc (problem → research → decisions → solution → proof), told as product problem solving
@@ -169,7 +169,7 @@ h4{font-size:15px;font-weight:500;letter-spacing:-.01em}
 .typo small{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--mute);white-space:nowrap}
 /* metrics */
 .ns{background:#161616;color:#f2f2f0;border-radius:12px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
-.ns::before{content:"";position:absolute;right:-80px;top:-100px;width:320px;height:320px;background:radial-gradient(closest-side,rgba(224,85,47,.55),transparent);filter:blur(20px)}
+
 .ns *{position:relative}
 .ns .eyebrow{color:#a3a3a0}
 .ns h3{font-size:clamp(22px,2.4vw,28px);margin-top:10px;max-width:28ch}
@@ -188,13 +188,59 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
 /* responsive */
 @media(max-width:980px){.ch-grid{grid-template-columns:1fr}.ch-label{position:static}.g4{grid-template-columns:1fr 1fr}.scr,.scr:nth-child(even){grid-template-columns:1fr}.scr:nth-child(even) .frame{order:0}.ann{position:static}.end{grid-template-columns:1fr}.jr{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}.jr .rl,.jr .corner{grid-column:1/-1}}
 @media(max-width:720px){.meta{grid-template-columns:1fr 1fr}.g2,.g3,.g4{grid-template-columns:1fr}.ins{grid-template-columns:1fr}.ins .arr{transform:rotate(90deg);height:28px}.dec-b{grid-template-columns:1fr}.dec-b>div{border-right:0;border-bottom:1px solid var(--line2)}.top nav a:not(.btn){display:none}}
+
+/* UPDATE: matches the redesigned product: Archivo headlines, painted Google Flow scenes, motion chapter */
+h1,h2{font-family:Archivo,Geist,sans-serif;font-weight:650;font-stretch:85%;letter-spacing:-.02em}
+.scene{background:#c6d6ea url(../img/storm-day.webp) center/cover no-repeat}
+.scene::after{display:none}
+.scene .frame{box-shadow:0 0 0 7px rgba(255,255,255,.4),0 30px 60px -30px rgba(18,24,40,.5)}
+.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pair{display:grid;gap:6px}
+.pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:10px;overflow:hidden}
+.pair img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pair small{font-size:12.5px;color:var(--mute)}
+.pair small b{color:var(--ink);font-weight:500}
+/* motion chapter */
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.demo{background:var(--card);border-radius:12px;box-shadow:var(--ring);display:flex;flex-direction:column;overflow:hidden}
+.demo .stage{position:relative;min-height:230px;padding:16px;background:var(--panel);display:grid;align-content:start;gap:8px;isolation:isolate;overflow:hidden}
+.demo .cap{padding:14px 16px 16px;display:grid;gap:4px}
+.demo .cap p{font-size:14px;color:var(--mute)}
+.demo .cap .mono{font-size:11.5px;color:var(--faint)}
+.mui{background:#fff;color:#171717;border-radius:10px;box-shadow:0 0 0 1px rgba(18,24,40,.08),0 1px 2px rgba(18,24,40,.06);padding:10px 12px;font-size:13px;color-scheme:light}
+.mrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.msw{width:34px;height:20px;border-radius:99px;background:#e2e2df;position:relative;flex:none;border:0;cursor:pointer;transition:background .15s}
+.msw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s var(--ease)}
+.msw[aria-checked=true]{background:#e0552f}.msw[aria-checked=true]::after{transform:translateX(14px)}
+.mrule{font-size:12.5px;border:1px solid #e2e2df;border-radius:8px;padding:5px 9px;background:#fff;color:#404040;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.mrule em{font-style:normal;color:#3b5bdb;font-weight:500}
+.on-storm .mrule{opacity:1;transform:none}
+.mchip{font:500 11.5px Geist,sans-serif;border-radius:6px;padding:0 7px;line-height:20px;white-space:nowrap;transition:background .2s,color .2s}
+.c-off{background:#f1f1ef;color:#6b6b68}.c-tx{background:#eef1ff;color:#3b5bdb}.c-ok{background:#e7f6ec;color:#15803d}
+.mbtn{font:500 12.5px Geist,sans-serif;height:30px;padding:0 11px;border-radius:8px;border:0;background:#171717;color:#fff;cursor:pointer;justify-self:start}
+.mbtn:disabled{opacity:.4;cursor:default}
+.mcall{opacity:0;transform:translateY(-8px)}.mcall.show{opacity:1;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.mtoast{position:absolute;left:16px;right:16px;bottom:14px;background:#18181b;color:#fff;border-radius:9px;padding:7px 8px 7px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateY(8px);transition:.18s}
+.mtoast.show{opacity:1;transform:none}
+.mtoast button{font:500 12px Geist,sans-serif;color:#fff;background:#2c2c31;border:0;border-radius:6px;padding:3px 9px;cursor:pointer}
+.paint{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat;transition:opacity .6s var(--ease)}
+.paint.d{background-image:url(../img/storm-day.webp)}.paint.n{background-image:url(../img/storm-night.webp);opacity:0}
+.night .paint.n{opacity:1}
+.seg{display:inline-flex;background:rgba(255,255,255,.85);border-radius:9px;padding:3px;box-shadow:0 0 0 4px rgba(255,255,255,.35);justify-self:start}
+.seg button{font:500 12.5px Geist,sans-serif;border:0;background:none;color:#404040;border-radius:6px;padding:4px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#171717;color:#fff}
+.demo .stage .mui.fl{margin-top:auto;box-shadow:0 0 0 6px rgba(255,255,255,.4),0 18px 40px -16px rgba(10,14,22,.45)}
+.dstage{display:flex!important;flex-direction:column}
+.spec td:nth-child(3){white-space:nowrap}
+@media(max-width:980px){.demos{grid-template-columns:1fr}.imgs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mrule,.mcall.show,.mtoast,.paint,.msw,.msw::after{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17 14 6l12 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19.5" r="3.2" fill="#e0552f"/></svg>Ridgecall <span style="font-weight:400;color:var(--mute)">· Case study</span></a>
-    <nav aria-label="Chapters"><a href="#problem">Problem</a><a href="#research">Research</a><a href="#decisions">Decisions</a><a href="#solution">Solution</a><a href="#validation">Validation</a><a class="btn k" href="../app/index.html">Open prototype</a></nav>
+    <nav aria-label="Chapters"><a href="#problem">Problem</a><a href="#research">Research</a><a href="#decisions">Decisions</a><a href="#solution">Solution</a><a href="#motion">Motion</a><a href="#validation">Validation</a><a class="btn k" href="../app/index.html">Open prototype</a></nav>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -454,7 +500,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
     <div class="ch-label"><b>10</b>Go-to-market</div>
     <div class="body">
       <h2 class="rv">Selling it to a roofer.</h2>
-      <p class="rv">The landing page follows the same insights. It leads with the owner's real situation ("the crew that's always on the roof"), shows the product working, lets owners calculate their own losses, and answers the questions a sceptical roofer asks: will callers know it's AI, does it quote prices, do I keep my number.</p>
+      <p class="rv">The landing page follows the same insights. It leads with the owner's real situation ("Book the job while you're still on the roof"), shows the product working, lets owners calculate their own losses, and answers the questions a sceptical roofer asks: will callers know it's AI, does it quote prices, do I keep my number.</p>
     </div>
   </div>
   <div class="wrap wide rv">
@@ -467,22 +513,98 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
   <div class="wrap ch-grid">
     <div class="ch-label"><b>11</b>Visual system</div>
     <div class="body">
-      <h2 class="rv">Calm, dense, readable on a phone in sunlight.</h2>
-      <p class="rv">Roofers check the app in bright light, between jobs, in a hurry. I chose neutral greys with one warm accent taken from roof-tile terracotta, high contrast, and a single typeface.</p>
+      <h2 class="rv">Trade signage, calm software.</h2>
+      <p class="rv">My first version used neutral greys and one typeface. It was clean, but it looked like every other AI product, especially in dark mode. For the redesign I gave it two voices: headlines borrow the confidence of work-truck lettering and job-site signs, while the product stays quiet and dense, because roofers check it in bright light, between jobs, in a hurry.</p>
       <div class="sw rv">
-        <div><i style="background:#fafaf9;box-shadow:inset 0 -1px 0 #e6e6e3"></i><span>Ground<small>#FAFAF9</small></span></div>
-        <div><i style="background:#171717"></i><span>Ink<small>#171717</small></span></div>
+        <div><i style="background:#f7f6f3;box-shadow:inset 0 -1px 0 #e3e0d8"></i><span>Paper<small>#F7F6F3</small></span></div>
+        <div><i style="background:#14130f"></i><span>Ink<small>#14130F</small></span></div>
         <div><i style="background:#e0552f"></i><span>Tile accent<small>#E0552F</small></span></div>
-        <div><i style="background:#f4a261"></i><span>Amber<small>#F4A261</small></span></div>
+        <div><i style="background:#0b0e13"></i><span>Storm night<small>#0B0E13</small></span></div>
         <div><i style="background:#3b5bdb"></i><span>Rule value<small>#3B5BDB</small></span></div>
-        <div><i style="background:#16a34a"></i><span>Success<small>#16A34A</small></span></div>
+        <div><i style="background:#15803d"></i><span>Success<small>#15803D</small></span></div>
       </div>
       <div class="typo rv">
-        <div><span style="font-size:36px;letter-spacing:-.03em">Geist Regular</span><small>Headlines · 36–76px</small></div>
+        <div><span style="font:650 38px/1.05 Archivo,sans-serif;font-stretch:85%;letter-spacing:-.02em">Book the job.</span><small>Archivo semi-condensed · headlines</small></div>
         <div><span style="font-size:17px">Geist for interface and body text</span><small>UI · 13.5–17px</small></div>
         <div><span class="mono" style="font-size:14px">6:12 AM · $12,800 · 3:48</span><small>Geist Mono · times and figures</small></div>
       </div>
-      <p class="note rv">Colour carries meaning, not decoration: orange means booked or needs action, blue marks values you can change, green confirms success.</p>
+      <p class="note rv">Colour carries meaning, not decoration: orange means booked or needs action, blue marks values you can change, green confirms success. Dark mode is a blue-black storm night, never grey with glows.</p>
+      <h3 class="rv" style="margin-top:18px">Imagery: painted weather, not stock photos</h3>
+      <p class="rv">Stock photos of roofers make every contractor site look the same, and screenshots alone felt cold. Weather is what makes the phone ring, so I used painted skies over suburban rooftops. Each scene has a day version for light mode and a night version for dark mode, and the product UI floats on top in a frosted frame, so the product is still the main thing on screen.</p>
+      <div class="imgs rv">
+        <div class="pair"><div class="duo"><img src="../img/storm-day.webp" alt="Painted hailstorm clearing over suburban rooftops, daytime" loading="lazy"><img src="../img/storm-night.webp" alt="The same rooftops at night with lit windows" loading="lazy"></div><small><b>Storm</b> · Storm mode, dashboard home</small></div>
+        <div class="pair"><div class="duo"><img src="../img/dawn-day.webp" alt="Painted sunrise over tall grass and a house roof" loading="lazy"><img src="../img/dawn-night.webp" alt="Grass silhouetted against a dark dawn sky" loading="lazy"></div><small><b>Dawn</b> · Owner texts, booked before 8 AM</small></div>
+        <div class="pair"><div class="duo"><img src="../img/dusk-day.webp" alt="Painted house roof under a lavender and coral dusk sky" loading="lazy"><img src="../img/dusk-night.webp" alt="The same roof at night" loading="lazy"></div><small><b>Dusk</b> · Missed-call rescue, after hours</small></div>
+      </div>
+      <p class="note rv">The paintings are AI-generated: I wrote the prompts in Google Flow, generated several variations, and kept six that share one palette and brushwork. Rules: one painting per card, never behind body text, and the time of day matches the story (dawn for early bookings, dusk for after-hours rescue).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 MOTION -->
+<section class="ch" id="motion">
+  <div class="wrap ch-grid">
+    <div class="ch-label"><b>12</b>Motion and interaction</div>
+    <div class="body">
+      <h2 class="rv">Motion explains what changed.</h2>
+      <p class="rv">An owner glances at Ridgecall for a few seconds at a time. Motion has one job: show what just happened, and what will happen next, without making anyone wait. Nothing moves just to look nice.</p>
+      <div class="grid g3 rv">
+        <div class="card"><h4>Show the consequence</h4><p>When a switch changes behaviour, the rules it affects appear one by one, so the owner sees exactly what storm mode will do.</p></div>
+        <div class="card"><h4>Fast and physical</h4><p>150–600 ms, one ease-out curve and one gentle spring. Hover lifts 2–3 px. No bounces, no spinners on things that are instant.</p></div>
+        <div class="card"><h4>Undo, not "are you sure?"</h4><p>Actions apply at once and show a toast with Undo. Confirmation dialogs slow down someone standing on a ladder.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <div class="demos">
+      <div class="demo rv">
+        <div class="stage" id="dStorm">
+          <div class="mui mrow"><span><b style="font-weight:600">Storm mode</b><br><span style="font-size:12px;color:#6b6b68" id="dStormS">Off · normal hours</span></span><button class="msw" role="switch" aria-checked="false" aria-label="Storm mode" id="dStormSw"></button></div>
+          <div class="mrule" style="--i:0">When <em>hail or wind alert</em> within <em>20 mi</em></div>
+          <div class="mrule" style="--i:1">Ask first about <em>insurance claim</em></div>
+          <div class="mrule" style="--i:2">Request <em>photos by text</em></div>
+          <div class="mrule" style="--i:3">Space visits every <em>15 min</em></div>
+        </div>
+        <div class="cap"><h4>Switch → consequences</h4><p>Turn storm mode on. Each rule it applies slides in, 60 ms apart.</p><span class="mono">Knob 150 ms · rules 350 ms ease-out, staggered</span></div>
+      </div>
+      <div class="demo rv" style="--d:.08s">
+        <div class="stage" id="dRescue">
+          <button class="mbtn" id="dDrop">Simulate a dropped call</button>
+          <div class="mui mrow mcall" id="dCall"><span>(555) 019-4471 <span style="color:#a3a3a0;font-size:12px">hung up</span></span><span class="mchip c-off" id="dChip">Missed</span></div>
+          <div class="mtoast" id="dToast" role="status"><span>Rescue text sent</span><button id="dUndo">Undo</button></div>
+        </div>
+        <div class="cap"><h4>Missed call → rescue</h4><p>The row arrives, its status changes as the text goes out, and an Undo toast confirms it.</p><span class="mono">Row 300 ms · status colour 200 ms · toast 180 ms</span></div>
+      </div>
+      <div class="demo rv" style="--d:.16s">
+        <div class="stage dstage" id="dTheme"><i class="paint d"></i><i class="paint n"></i>
+          <div class="seg" role="group" aria-label="Theme"><button aria-pressed="true" data-t="day">Day</button><button aria-pressed="false" data-t="night">Night</button></div>
+          <div class="mui fl">Booked storm inspection <b style="font-weight:600">Mon 8:00</b> for Dana W.</div>
+        </div>
+        <div class="cap"><h4>Theme → time of day</h4><p>Switching theme crossfades the painting from day to night. The product card stays light and readable in both.</p><span class="mono">Crossfade 600 ms ease-out</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap ch-grid" style="margin-top:36px">
+    <div></div>
+    <div class="body">
+      <h3 class="rv">Motion spec</h3>
+      <div class="rv" style="overflow-x:auto"><table class="tbl spec">
+        <thead><tr><th>Interaction</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Scroll into a section</td><td>Content rises 24 px and fades in; cards stagger</td><td>800 ms ease-out</td><td>Paces a long marketing page</td></tr>
+          <tr><td>Hover a feature card</td><td>Card lifts 3 px; painting zooms 4%</td><td>500 ms spring · 1.2 s</td><td>Signals it's clickable without a border change</td></tr>
+          <tr><td>Storm mode switch</td><td>Knob slides; rules appear in order</td><td>150 ms · 60 ms stagger</td><td>Shows what the switch changes</td></tr>
+          <tr><td>Confirm a booking</td><td>Row turns booked; toast with Undo</td><td>180 ms</td><td>Fast, reversible, no dialog</td></tr>
+          <tr><td>Nav scroll-spy</td><td>Pitched roof-line underline moves to the active section</td><td>300 ms</td><td>Orientation, using the brand's signature shape</td></tr>
+          <tr><td>Savings calculator</td><td>Result updates while you drag</td><td>Instant</td><td>Money shouldn't count up or wobble; it should feel exact</td></tr>
+        </tbody></table></div>
+      <h3 class="rv" style="margin-top:18px">Interaction rules</h3>
+      <div class="grid g2 rv">
+        <div class="card"><h4>Keyboard first</h4><p>Every control is a real button, link or switch, reachable by Tab, with a 2 px orange focus ring. The storm switch uses <span class="mono">role="switch"</span> and <span class="mono">aria-checked</span>.</p></div>
+        <div class="card"><h4>Gloves and sunlight</h4><p>On touch screens, buttons and nav rows grow to 40 px. High-contrast ink on paper, and status is never shown by colour alone.</p></div>
+        <div class="card"><h4>Reduced motion</h4><p>With "reduce motion" turned on, everything appears in place with no movement, and nothing is hidden waiting for an animation.</p></div>
+        <div class="card"><h4>Saved where you'd expect</h4><p>Moved jobs, script edits and rescue text stay saved in the browser, so the prototype behaves like a real product between visits.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -490,7 +612,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
 <!-- 12 RISKS -->
 <section class="ch">
   <div class="wrap ch-grid">
-    <div class="ch-label"><b>12</b>Risks</div>
+    <div class="ch-label"><b>13</b>Risks</div>
     <div class="body">
       <h2 class="rv">What could go wrong, and how the design answers it.</h2>
       <div class="grid g2 rv">
@@ -506,7 +628,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
 <!-- 13 VALIDATION -->
 <section class="ch" id="validation">
   <div class="wrap ch-grid">
-    <div class="ch-label"><b>13</b>Validation</div>
+    <div class="ch-label"><b>14</b>Validation</div>
     <div class="body">
       <h2 class="rv">How I would prove it works.</h2>
       <p class="rv">Because this is a concept, I didn't invent results. Instead, here's the plan I'd run next, and the metrics that would tell us whether Ridgecall is working.</p>
@@ -534,7 +656,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wr
 <!-- 14 REFLECTION -->
 <section class="ch">
   <div class="wrap ch-grid">
-    <div class="ch-label"><b>14</b>Reflection</div>
+    <div class="ch-label"><b>15</b>Reflection</div>
     <div class="body">
       <h2 class="rv">What I learned.</h2>
       <div class="grid g2 rv">
@@ -569,6 +691,17 @@ if("IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
   els.forEach(el=>io.observe(el));
 }else els.forEach(el=>el.classList.add("in"));
+
+/* motion demos */
+const sw=document.getElementById("dStormSw");
+if(sw){sw.addEventListener("click",()=>{const on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on);document.getElementById("dStorm").classList.toggle("on-storm",on);document.getElementById("dStormS").textContent=on?"Auto-on · weather alert":"Off · normal hours"});}
+const drop=document.getElementById("dDrop"),call=document.getElementById("dCall"),chip=document.getElementById("dChip"),toast=document.getElementById("dToast");
+let tm=[];const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+const setChip=(c,t)=>{chip.className="mchip "+c;chip.textContent=t};
+if(drop){drop.addEventListener("click",()=>{clr();drop.disabled=true;toast.classList.remove("show");setChip("c-off","Missed");call.classList.remove("show");void call.offsetWidth;call.classList.add("show");
+  tm.push(setTimeout(()=>setChip("c-tx","Texting…"),700),setTimeout(()=>{setChip("c-ok","Texted 0:42");toast.classList.add("show")},1600),setTimeout(()=>{toast.classList.remove("show");drop.disabled=false},4600))});
+ document.getElementById("dUndo").addEventListener("click",()=>{clr();toast.classList.remove("show");setChip("c-off","Text cancelled");drop.disabled=false});}
+document.querySelectorAll("#dTheme .seg button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#dTheme .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("dTheme").classList.toggle("night",b.dataset.t==="night")}));
 /* reading progress */
 const bar=document.getElementById("prog");
 addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
